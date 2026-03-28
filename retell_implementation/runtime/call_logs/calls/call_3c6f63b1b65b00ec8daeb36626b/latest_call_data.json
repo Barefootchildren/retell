@@ -1,0 +1,23 @@
+{
+  "call_id": "call_3c6f63b1b65b00ec8daeb36626b",
+  "call_type": "web_call",
+  "agent_id": "agent_508c7498ab2f8cbe6eef33d3a1",
+  "agent_version": 0,
+  "agent_name": "Conversation Flow Agent",
+  "collected_dynamic_variables": {
+    "previous_node": "Search Menu Items",
+    "current_node": "Continue Order"
+  },
+  "call_status": "ongoing",
+  "start_timestamp": 1774644492114,
+  "latency": {},
+  "call_cost": {
+    "product_costs": [],
+    "total_duration_unit_price": 0,
+    "total_duration_seconds": 0,
+    "combined_cost": 0
+  },
+  "data_storage_setting": "everything",
+  "opt_in_signed_url": false,
+  "access_token": "eyJhbGciOiJIUzI1NiJ9.eyJ2aWRlbyI6eyJyb29tSm9pbiI6dHJ1ZSwicm9vbSI6IndlYl9jYWxsXzNjNmY2M2IxYjY1YjAwZWM4ZGFlYjM2NjI2YiJ9LCJpc3MiOiJBUEl3UkNGdVBCYXdtMmgiLCJleHAiOjE3NzQ2NDUwOTAsIm5iZiI6MCwic3ViIjoiY2xpZW50In0.n_8QE0ATD8vNAOxvlTxvZz7SAIp_O2N3GQ9GJG6Wm6A"
+}

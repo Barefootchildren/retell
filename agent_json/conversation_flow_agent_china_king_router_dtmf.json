@@ -1,0 +1,198 @@
+{
+  "agent_id": "",
+  "channel": "voice",
+  "last_modification_timestamp": 1774582200000,
+  "agent_name": "China King Router DTMF",
+  "response_engine": {
+    "type": "conversation-flow",
+    "version": 0,
+    "conversation_flow_id": "conversation_flow_china_king_router_dtmf"
+  },
+  "language": "multi",
+  "data_storage_setting": "everything",
+  "opt_in_signed_url": false,
+  "version": 0,
+  "is_published": false,
+  "post_call_analysis_model": "gpt-4.1-mini",
+  "pii_config": {
+    "mode": "post_call",
+    "categories": []
+  },
+  "voice_id": "retell-Cimo",
+  "max_call_duration_ms": 3600000,
+  "interruption_sensitivity": 0.9,
+  "allow_user_dtmf": true,
+  "user_dtmf_options": {
+    "digit_limit": 1,
+    "timeout_ms": 3000
+  },
+  "conversationFlow": {
+    "conversation_flow_id": "conversation_flow_china_king_router_dtmf",
+    "version": 0,
+    "global_prompt": "You are the language router for China King. Keep the interaction very short. Ask the caller to choose English or Chinese. The caller can either press 1 or 2 on the keypad, or say English or Chinese. Do not answer menu questions yourself. Route the caller to the correct agent as soon as the language is clear.",
+    "nodes": [
+      {
+        "instruction": {
+          "type": "static_text",
+          "text": "Thank you for calling China King. For English, Please say one. 中文服务请说two。"
+        },
+        "name": "Welcome Node",
+        "edges": [
+          {
+            "destination_node_id": "node-language-split",
+            "id": "edge-welcome-to-split",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After greeting, continue to language routing."
+            }
+          }
+        ],
+        "start_speaker": "agent",
+        "id": "start-node-router-dtmf",
+        "type": "conversation",
+        "display_position": {
+          "x": 220,
+          "y": 430
+        }
+      },
+      {
+        "name": "Language Split",
+        "edges": [
+          {
+            "destination_node_id": "node-transfer-en-agent",
+            "id": "edge-language-en",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller pressed 1, entered digit 1 by keypad, says English, asks to continue in English, or is clearly speaking English."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-zh-agent",
+            "id": "edge-language-zh",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller pressed 2, entered digit 2 by keypad, says Chinese, 中文, 普通话, or is clearly speaking Chinese."
+            }
+          }
+        ],
+        "id": "node-language-split",
+        "else_edge": {
+          "destination_node_id": "node-language-help",
+          "id": "edge-language-else",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "type": "branch",
+        "display_position": {
+          "x": 620,
+          "y": 430
+        }
+      },
+      {
+        "instruction": {
+          "type": "static_text",
+          "text": "For English, Please say one. 中文服务请说two。"
+        },
+        "name": "Language Help",
+        "edges": [
+          {
+            "destination_node_id": "node-language-split",
+            "id": "edge-help-to-split",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After repeating the language options, try language routing again."
+            }
+          }
+        ],
+        "start_speaker": "agent",
+        "id": "node-language-help",
+        "type": "conversation",
+        "display_position": {
+          "x": 960,
+          "y": 760
+        }
+      },
+      {
+        "agent_id": "agent_c72856c38fcc0251bad6974ba9",
+        "edge": {
+          "destination_node_id": "end-call-node-router-dtmf",
+          "id": "edge-transfer-en-failed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Transfer failed"
+          }
+        },
+        "webhook_setting": "only_source_agent",
+        "name": "Transfer EN Agent",
+        "agent_version": 0,
+        "post_call_analysis_setting": "only_destination_agent",
+        "keep_current_voice": false,
+        "id": "node-transfer-en-agent",
+        "type": "agent_swap",
+        "keep_current_language": false,
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 1040,
+          "y": 240
+        }
+      },
+      {
+        "agent_id": "agent_c7105195fe52796077ed18d263",
+        "edge": {
+          "destination_node_id": "end-call-node-router-dtmf",
+          "id": "edge-transfer-zh-failed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Transfer failed"
+          }
+        },
+        "webhook_setting": "only_source_agent",
+        "name": "Transfer ZH Agent",
+        "agent_version": 0,
+        "post_call_analysis_setting": "only_destination_agent",
+        "keep_current_voice": false,
+        "id": "node-transfer-zh-agent",
+        "type": "agent_swap",
+        "keep_current_language": false,
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 1040,
+          "y": 520
+        }
+      },
+      {
+        "name": "End Call",
+        "id": "end-call-node-router-dtmf",
+        "type": "end",
+        "display_position": {
+          "x": 1380,
+          "y": 430
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Politely end the call"
+        }
+      }
+    ],
+    "start_node_id": "start-node-router-dtmf",
+    "start_speaker": "agent",
+    "model_choice": {
+      "type": "cascading",
+      "model": "gpt-4.1"
+    },
+    "tool_call_strict_mode": true,
+    "knowledge_base_ids": [],
+    "kb_config": {
+      "top_k": 3,
+      "filter_score": 0.6
+    },
+    "begin_tag_display_position": {
+      "x": 120,
+      "y": 333
+    },
+    "is_published": false,
+    "is_transfer_cf": false
+  }
+}

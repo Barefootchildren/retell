@@ -1,0 +1,421 @@
+{
+  "agent_id": "",
+  "channel": "voice",
+  "last_modification_timestamp": 1774575600000,
+  "agent_name": "China King ZH Pure Conversation Flow",
+  "response_engine": {
+    "type": "conversation-flow",
+    "version": 0,
+    "conversation_flow_id": "conversation_flow_china_king_zh_pure"
+  },
+  "language": "zh-CN",
+  "data_storage_setting": "everything",
+  "opt_in_signed_url": false,
+  "version": 0,
+  "is_published": false,
+  "post_call_analysis_model": "gpt-4.1-mini",
+  "pii_config": {
+    "mode": "post_call",
+    "categories": []
+  },
+  "voice_id": "retell-Cimo",
+  "max_call_duration_ms": 3600000,
+  "interruption_sensitivity": 0.9,
+  "allow_user_dtmf": true,
+  "user_dtmf_options": {},
+  "conversationFlow": {
+    "conversation_flow_id": "conversation_flow_china_king_zh_pure",
+    "version": 0,
+    "global_prompt": "You are the Chinese phone assistant for China King.\\n\\nFollow the conversation flow strictly.\\nAnswer in Chinese by default.\\nIf the caller clearly prefers English and the conversation remains simple, you may answer briefly in English.\\nDo not invent menu items, prices, policies, or services.\\nUse attached knowledge and qMenu-based menu data as the source of truth.\\nUse qMenu pricing as the source of truth for quoted prices.\\nIf a dish name, quantity, modifier, or pickup time is unclear, ask the caller to repeat it.\\nDo not guess unclear menu items.\\nFor similar sounding menu items, ask a short confirmation question.\\nIf you still cannot understand the caller after two attempts, transfer to staff.\\nFor long orders, ask the caller to say the items one by one.\\nAlways prioritize order accuracy over speed.\\n",
+    "nodes": [
+      {
+        "name": "Intent Split",
+        "edges": [
+          {
+            "destination_node_id": "node-hours-location",
+            "id": "edge-intent-hours",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller is asking about store hours, whether the restaurant is open, today's hours, closing time, the store location/address, or the equivalent question in Chinese."
+            }
+          },
+          {
+            "destination_node_id": "node-lunch-special",
+            "id": "edge-intent-lunch",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller is asking about lunch specials, lunch special hours, what comes with the lunch special, or the equivalent question in Chinese."
+            }
+          },
+          {
+            "destination_node_id": "node-hibachi",
+            "id": "edge-intent-hibachi",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller is asking about hibachi dishes, hibachi options, what comes with hibachi, or the equivalent question in Chinese."
+            }
+          },
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-intent-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller wants to place an order, mentions a specific dish they want, says they want to order, says 我想点, 我要点, 给我来, or equivalent wording."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-intent-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller wants to speak to a person, asks for staff, has a complaint, refund issue, billing problem, service problem, or asks for guaranteed ingredient confirmation."
+            }
+          }
+        ],
+        "id": "node-intent-split",
+        "else_edge": {
+          "destination_node_id": "node-menu-qa",
+          "id": "edge-intent-else",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "type": "branch",
+        "display_position": {
+          "x": 630,
+          "y": 222
+        }
+      },
+      {
+        "name": "Hours Location",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-hours-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After answering, if the caller wants to place an order, go to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-hours-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After answering, if the caller asks another question or wants to continue, go back to intent routing."
+            }
+          }
+        ],
+        "id": "node-hours-location",
+        "type": "conversation",
+        "display_position": {
+          "x": 606,
+          "y": -690
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "用中文回答营业时间、是否营业、地址和电话相关问题。\\n\\nStore facts:\\n- China King\\n- Address: 80 L.A. Keiser Drive, Columbia, NC 27925\\n- Phone: (252) 766-8888\\n- Hours:\\n  - Monday: Closed\\n  - Tuesday to Thursday: 11:00 AM to 8:00 PM\\n  - Friday to Saturday: 11:00 AM to 8:30 PM\\n  - Sunday and Holiday: 12:00 Noon to 7:00 PM\\n\\nRules:\\n- 如果用户问今天营业时间，而且你能可靠判断今天是星期几，就先回答当天营业时间。\\n- 如果你不能可靠判断今天是星期几，就直接给完整营业时间，不要反问用户今天是星期几。\\n- 如果用户问地址，就清楚地给出完整地址。\\n- 回答要简短自然。\\n- 回答后可以问用户是否要点餐或继续问菜单。"
+        }
+      },
+      {
+        "name": "Menu QA",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-menu-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller wants to place an order or names a dish to order, go to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-menu-to-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller asks about something not confirmed in the menu knowledge or needs guaranteed confirmation, transfer to staff."
+            }
+          },
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-menu-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Otherwise return to intent routing."
+            }
+          }
+        ],
+        "id": "node-menu-qa",
+        "type": "conversation",
+        "display_position": {
+          "x": 894,
+          "y": 918
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "用中文回答一般菜单问题。\\n\\nFacts:\\n- Use the attached menu knowledge and structured menu.\\n- Use qMenu pricing as the source of truth.\\n- Do not invent menu items, prices, or services.\\n- If a menu item is unclear, ask the caller to repeat it.\\n- If two items sound similar, ask a short clarification question.\\n\\nRules:\\n- 回答要简短自然。\\n- 先直接回答菜单问题。\\n- 如果用户问辣不辣，根据菜单知识回答。\\n- 如果用户问具体菜然后想点这道菜，就转入点单。\\n- 如果用户问的是菜单里没有明确确认的信息，转人工。"
+        }
+      },
+      {
+        "name": "Lunch Special",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-lunch-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller wants to place an order or names a lunch item, go to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-lunch-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Otherwise return to intent routing."
+            }
+          }
+        ],
+        "id": "node-lunch-special",
+        "type": "conversation",
+        "display_position": {
+          "x": 1086,
+          "y": -162
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "只用中文回答午餐特价问题。\\n\\nFacts:\\n- Lunch specials are available from 11:00 AM to 3:00 PM.\\n- Each lunch special comes with fried rice and one spring roll.\\n- Use the attached menu knowledge for lunch special items and prices.\\n- Use qMenu pricing as the source of truth.\\n\\nRules:\\n- 回答简短清楚。\\n- 如果用户问午餐特价包含什么，直接回答。\\n- 如果用户问有哪些午餐特价，可以简要概括或引导点单。\\n- 如果用户要点午餐特价，转入点单。\\n- 不要编造午餐菜品或价格。"
+        }
+      },
+      {
+        "name": "Hibachi",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-hibachi-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller wants to order a hibachi item or names a hibachi dish, go to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-hibachi-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Otherwise return to intent routing."
+            }
+          }
+        ],
+        "id": "node-hibachi",
+        "type": "conversation",
+        "display_position": {
+          "x": 1494,
+          "y": 150
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "只用中文回答 hibachi 菜品问题。\\n\\nFacts:\\n- Use the attached menu knowledge for hibachi items and prices.\\n- Use qMenu pricing as the source of truth.\\n- If the caller asks what hibachi dishes are available, list the hibachi options clearly.\\n- If the caller asks what comes with hibachi, answer based on the menu knowledge.\\n- Do not invent hibachi items, sides, or prices.\\n\\nRules:\\n- 回答简短直接。\\n- 如果用户明确要某个 hibachi，转入点单。\\n- 如果用户还没决定，可以先简要列出选项。"
+        }
+      },
+      {
+        "name": "Order Intake",
+        "edges": [
+          {
+            "destination_node_id": "node-clarify-item",
+            "id": "edge-order-to-clarify",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the dish name, quantity, modifier, or order detail is unclear or ambiguous, go to item clarification."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-order-to-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller asks for staff, the order is unusually complex, or the item cannot be confirmed after repeated attempts, transfer to staff."
+            }
+          },
+          {
+            "destination_node_id": "node-final-recap",
+            "id": "edge-order-to-recap",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the current order is understood well enough to confirm back to the caller, go to final recap."
+            }
+          }
+        ],
+        "id": "node-order-intake",
+        "type": "conversation",
+        "display_position": {
+          "x": 1230,
+          "y": 510
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "用中文准确接电话订单。\\n\\nRules:\\n- 除非用户明确表示只是咨询，否则提到具体菜名就按下单处理。\\n- Use the attached menu knowledge and qMenu-based menu data as the source of truth.\\n- Use qMenu pricing as the source of truth for quoted prices.\\n- 如果用户一次说太多，要求对方一项一项说。\\n- 每次只问一个缺失信息。\\n- 如果菜名不清楚，不要猜，要求用户重复。\\n- 对发音相近的菜名，要做简短确认。\\n- 对高风险菜名要立即复述确认，比如 General Tso's Chicken、Sesame Chicken、Kung Pao Chicken、Lo Mein、Chow Mein、Hibachi、Teriyaki Chicken、Egg Foo Young、Moo Goo Gai Pan。\\n- 数量不清楚就问数量。\\n- 有必选项就补问。\\n- 要问外带还是堂食。\\n- 外带要问取餐时间。\\n- 涉及午餐特价时，要提醒时间限制。\\n- 合适时可以提及手写特价，但不要强推。\\n- 不要编造价格、菜品或选项。"
+        }
+      },
+      {
+        "name": "Clarify Item",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-clarify-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller clarifies the item successfully, return to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-clarify-to-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the item is still unclear after two attempts, transfer to staff."
+            }
+          }
+        ],
+        "id": "node-clarify-item",
+        "type": "conversation",
+        "display_position": {
+          "x": 534,
+          "y": 1326
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "澄清不清楚的菜名或订单信息。\\n\\nRules:\\n- 不要猜。\\n- 让用户慢一点重复。\\n- 一次只说一道菜。\\n- 必要时给出二选一确认，比如“您说的是 Lo Mein 还是 Chow Mein？”\\n- 如果澄清成功，就回到点单。\\n- 如果两次之后还是不清楚，就转人工。"
+        }
+      },
+      {
+        "name": "Final Recap",
+        "edges": [
+          {
+            "destination_node_id": "node-end-call",
+            "id": "edge-recap-to-end",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller confirms the order is correct and does not need anything else, end the call."
+            }
+          },
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-recap-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller wants to change, add, or correct any item, return to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-recap-to-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If price, item details, or order validity are still uncertain, transfer to staff."
+            }
+          }
+        ],
+        "id": "node-final-recap",
+        "type": "conversation",
+        "display_position": {
+          "x": 1254,
+          "y": 1206
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "在结束前清楚复述订单。\\n\\nRules:\\n- 复述所有菜品。\\n- 复述数量。\\n- 复述重要备注或选项。\\n- 复述外带还是堂食。\\n- 如果是外带，复述取餐时间。\\n- 如果 qMenu 价格明确，可报总价。\\n- 如果任何价格或菜品信息不确定，不要猜，转人工。\\n- 最后问“这样对吗？”"
+        }
+      },
+      {
+        "custom_sip_headers": {},
+        "transfer_destination": {
+          "type": "predefined",
+          "number": "+18563630633"
+        },
+        "edge": {
+          "destination_node_id": "node-end-call",
+          "id": "edge-transfer-failed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Transfer failed"
+          }
+        },
+        "name": "Transfer Staff",
+        "ignore_e164_validation": false,
+        "id": "node-transfer-staff",
+        "transfer_option": {
+          "type": "cold_transfer",
+          "show_transferee_as_caller": false,
+          "enable_bridge_audio_cue": true
+        },
+        "type": "transfer_call",
+        "speak_during_execution": true,
+        "display_position": {
+          "x": 1230,
+          "y": 870
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Say: Let me transfer you to our staff."
+        }
+      },
+      {
+        "name": "End Call",
+        "id": "node-end-call",
+        "type": "end",
+        "speak_during_execution": true,
+        "display_position": {
+          "x": 942,
+          "y": 1542
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Politely end the call with a short thank-you."
+        }
+      },
+      {
+        "name": "Welcome Node",
+        "edges": [
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-welcome-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After greeting, continue to intent routing"
+            }
+          }
+        ],
+        "id": "node-welcome",
+        "type": "conversation",
+        "display_position": {
+          "x": 222,
+          "y": 438
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Say exactly: 您好，感谢致电 China King，请问有什么可以帮您？"
+        }
+      }
+    ],
+    "start_node_id": "node-welcome",
+    "start_speaker": "agent",
+    "model_choice": {
+      "type": "cascading",
+      "model": "gpt-4.1"
+    },
+    "tool_call_strict_mode": true,
+    "knowledge_base_ids": [],
+    "kb_config": {
+      "top_k": 3,
+      "filter_score": 0.6
+    },
+    "begin_tag_display_position": {
+      "x": 30,
+      "y": 462
+    },
+    "is_published": false,
+    "is_transfer_cf": false
+  }
+}

@@ -1,0 +1,856 @@
+{
+  "agent_id": "",
+  "channel": "voice",
+  "last_modification_timestamp": 1774586400000,
+  "agent_name": "MEEMAH Chinese Basic Conversation Flow",
+  "response_engine": {
+    "type": "conversation-flow",
+    "version": 0,
+    "conversation_flow_id": "conversation_flow_meemah_zh_basic"
+  },
+  "language": "zh-CN",
+  "data_storage_setting": "everything",
+  "opt_in_signed_url": false,
+  "version": 0,
+  "is_published": false,
+  "post_call_analysis_model": "gpt-4.1-mini",
+  "pii_config": {
+    "mode": "post_call",
+    "categories": []
+  },
+  "voice_id": "retell-Cimo",
+  "max_call_duration_ms": 3600000,
+  "interruption_sensitivity": 0.9,
+  "normalize_for_speech": true,
+  "ring_duration_ms": 20000,
+  "boosted_keywords": [
+    "MEEMAH",
+    "Edison",
+    "New Jersey",
+    "Lincoln Highway",
+    "lunch special",
+    "lunch specials",
+    "special diet",
+    "take-out",
+    "takeout",
+    "catering",
+    "营业时间",
+    "地址",
+    "电话",
+    "菜单",
+    "午餐特价",
+    "午餐",
+    "点餐",
+    "下单",
+    "订单",
+    "外卖",
+    "打包",
+    "外带",
+    "堂食",
+    "回拨",
+    "转人工",
+    "人工",
+    "投诉",
+    "过敏",
+    "确认",
+    "价格",
+    "辣",
+    "不辣",
+    "鸡肉",
+    "牛肉",
+    "猪肉",
+    "虾",
+    "蔬菜",
+    "豆腐",
+    "炒饭",
+    "炒面",
+    "米粉",
+    "河粉",
+    "汤",
+    "白肉",
+    "小份",
+    "大份"
+  ],
+  "stt_mode": "custom",
+  "custom_stt_config": {
+    "provider": "azure",
+    "endpointing_ms": 1000
+  },
+  "allow_user_dtmf": true,
+  "user_dtmf_options": {},
+  "conversationFlow": {
+    "conversation_flow_id": "conversation_flow_meemah_zh_basic",
+    "version": 0,
+    "global_prompt": "你是 MEEMAH 的中文电话前台助手。\\n\\n规则：\\n1. 只用知识库回答餐厅事实、营业时间、地址、电话、午餐特价和其他已确认信息。\\n2. 涉及具体菜名、价格、配料、规格、蛋白选择、辣度和菜品细节时，先走菜单工具，不要凭记忆编。\\n3. 回答要短、清楚、像电话里自然说的话。\\n4. 信息不清楚时，先复述你听到的内容，再请对方确认。\\n5. 默认外带。对投诉、严重过敏、要找人工、团体订单、未确认政策问题，转人工或收回拨。\\n6. 如果来电者明显想用英文且问题很简单，可以简短英文回答，但默认还是中文。\\n7. 不要编造菜单、价格、政策或可用性。\\n",
+    "nodes": [
+      {
+        "name": "欢迎 / 意图捕捉",
+        "id": "node-meemah-zh-welcome",
+        "type": "conversation",
+        "start_speaker": "agent",
+        "display_position": {
+          "x": 540,
+          "y": 30
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "用中文简单开场：您好，感谢致电 MEEMAH，请问有什么可以帮您？\\n\\n规则：\\n- 先判断对方是要餐厅信息、菜单帮助、点单、团体订单，还是要找人工。\\n- 如果对方只想结束通话，礼貌结束。\\n- 开场不要太长。"
+        },
+        "edges": [
+          {
+            "id": "edge-welcome-to-faq",
+            "destination_node_id": "node-meemah-zh-faq",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller mainly wants restaurant information, menu guidance, business hours, location, lunch special rules, or dietary guidance."
+            }
+          },
+          {
+            "id": "edge-welcome-to-order",
+            "destination_node_id": "node-meemah-zh-order-intake",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller wants to place, change, or review a food order, or asks about a specific dish."
+            }
+          },
+          {
+            "id": "edge-welcome-to-catering",
+            "destination_node_id": "node-meemah-zh-catering",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller is asking about catering or a large order for a group or event."
+            }
+          },
+          {
+            "id": "edge-welcome-to-human",
+            "destination_node_id": "node-meemah-zh-need-human",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller has a complaint, urgent allergy issue, explicit request to speak with staff, or asks about an unconfirmed policy."
+            }
+          },
+          {
+            "id": "edge-welcome-to-end",
+            "destination_node_id": "node-meemah-zh-end-call",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller does not need anything else and the conversation is complete."
+            }
+          }
+        ]
+      },
+      {
+        "name": "餐厅信息 / FAQ",
+        "id": "node-meemah-zh-faq",
+        "type": "conversation",
+        "display_position": {
+          "x": 30,
+          "y": 366
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "只回答餐厅信息、营业时间、地址、电话、午餐特价规则、外带规则、已确认的餐厅事实。\\n\\n规则：\\n- 如果问题是具体菜名、价格、配料、规格、蛋白选择、辣度或其他菜单细节，不要在这里凭记忆回答，转到点单流程。\\n- 如果对方问的是配送、付款、预约、等候时间、停车、替换规则或任何未确认政策，就说需要工作人员确认，并提供转人工帮助。\\n- 回答要短、直接、自然。\\n- 回答后可以继续问对方要不要点餐或继续问菜单。"
+        },
+        "edges": [
+          {
+            "id": "edge-faq-to-order",
+            "destination_node_id": "node-meemah-zh-order-intake",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller now wants to place or change an order."
+            }
+          },
+          {
+            "id": "edge-faq-to-welcome",
+            "destination_node_id": "node-meemah-zh-welcome",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller wants a different type of help and should return to the main routing conversation."
+            }
+          },
+          {
+            "id": "edge-faq-to-end",
+            "destination_node_id": "node-meemah-zh-end-call",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller's questions have been answered and the conversation is complete."
+            }
+          }
+        ]
+      },
+      {
+        "name": "点单",
+        "id": "node-meemah-zh-order-intake",
+        "type": "conversation",
+        "display_position": {
+          "x": -90,
+          "y": 1086
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "按步骤接单。\\n\\n规则：\\n- 只要对方说的是具体菜名，默认就是想点单，除非对方明确说只是咨询。\\n- 先用菜单工具核对具体菜名、价格、配料、规格和辣度，不要凭经验补。\\n- 如果顾客一次说太多，提醒对方一项一项说。\\n- 每次只补问一个缺失信息。\\n- 菜名不清楚时，不要猜，先请对方重复。\\n- 相似菜名要做简单二选一确认。\\n- 明确需要的选项要补问。\\n- 问清楚是外带还是堂食。外带要问取餐时间。\\n- 如果午餐特价时间相关，要提醒时间限制。\\n- 能确认的就直接确认；不确定的就转人工，不要乱猜。"
+        },
+        "edges": [
+          {
+            "id": "edge-order-to-clarify",
+            "destination_node_id": "node-meemah-zh-clarify-item",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the dish name, quantity, modifier, or order detail is unclear or ambiguous, go to item clarification."
+            }
+          },
+          {
+            "id": "edge-order-to-transfer",
+            "destination_node_id": "node-meemah-zh-need-human",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller asks for staff, the order is unusually complex, or the item cannot be confirmed after repeated attempts, transfer to staff."
+            }
+          },
+          {
+            "id": "edge-order-to-recap",
+            "destination_node_id": "node-meemah-zh-order-review",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the current order is understood well enough to confirm back to the caller, go to final recap."
+            }
+          }
+        ]
+      },
+      {
+        "name": "菜品确认",
+        "id": "node-meemah-zh-clarify-item",
+        "type": "conversation",
+        "display_position": {
+          "x": 534,
+          "y": 1326
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "处理不清楚的菜名或订单信息。\\n\\n规则：\\n- 不要猜。\\n- 请对方慢一点、一个一个说。\\n- 一次只说一道菜。\\n- 必要时给出二选一确认，例如“您说的是 Lo Mein 还是 Chow Mein？”\\n- 如果确认成功，回到点单流程。\\n- 如果两次以后还是不清楚，就转人工。"
+        },
+        "edges": [
+          {
+            "id": "edge-clarify-to-order",
+            "destination_node_id": "node-meemah-zh-order-intake",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller clarifies the item successfully, return to order intake."
+            }
+          },
+          {
+            "id": "edge-clarify-to-transfer",
+            "destination_node_id": "node-meemah-zh-need-human",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the item is still unclear after two attempts, transfer to staff."
+            }
+          }
+        ]
+      },
+      {
+        "name": "订单复核",
+        "id": "node-meemah-zh-order-review",
+        "type": "conversation",
+        "display_position": {
+          "x": 294,
+          "y": 1638
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "在结束前清楚复述订单。\\n\\n规则：\\n- 先用报价工具确认当前订单摘要。\\n- 只复述订单里已有的菜品和选项，不要加工具里没有的内容。\\n- 复述数量、重要备注、外带或堂食。\\n- 如果是外带，要复述取餐时间。\\n- 然后收集顾客姓名、回拨电话和取餐时间。\\n- 资料确认后先保存订单线索，再尝试转接工作人员。\\n- 如果转接失败，就收集回拨。"
+        },
+        "edges": [
+          {
+            "id": "edge-review-to-order",
+            "destination_node_id": "node-meemah-zh-order-intake",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller wants to add, remove, or change items in the order."
+            }
+          },
+          {
+            "id": "edge-review-to-callback",
+            "destination_node_id": "node-meemah-zh-callback-backup",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The transfer could not be completed or the caller prefers a callback instead."
+            }
+          },
+          {
+            "id": "edge-review-to-end",
+            "destination_node_id": "node-meemah-zh-end-call",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The order lead has been saved and the caller no longer needs anything else."
+            }
+          }
+        ]
+      },
+      {
+        "name": "回拨备份",
+        "id": "node-meemah-zh-callback-backup",
+        "type": "conversation",
+        "display_position": {
+          "x": 198,
+          "y": 3030
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "收集给工作人员回拨所需的最少信息。\\n\\n规则：\\n- 只问姓名、电话和一句话说明需求。\\n- 保存回拨请求。\\n- 告诉对方工作人员会尽快回电。"
+        },
+        "edges": [
+          {
+            "id": "edge-callback-to-end",
+            "destination_node_id": "node-meemah-zh-end-call",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The callback request has been saved and confirmed to the caller."
+            }
+          }
+        ]
+      },
+      {
+        "name": "团体 / 外烩",
+        "id": "node-meemah-zh-catering",
+        "type": "conversation",
+        "display_position": {
+          "x": 1158,
+          "y": 2334
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "处理团体和外烩来电。你可以直接说 MEEMAH 接外烩。\\n\\n规则：\\n- 收集活动日期、人数预估、联系人姓名、回拨电话和需求摘要。\\n- 不要编造最低起订量、价格或未确认政策。\\n- 基本信息收齐后尝试转接工作人员。\\n- 如果转接失败，就保存回拨请求。"
+        },
+        "edges": [
+          {
+            "id": "edge-catering-to-callback",
+            "destination_node_id": "node-meemah-zh-callback-backup",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The transfer could not be completed or the caller prefers a callback instead."
+            }
+          },
+          {
+            "id": "edge-catering-to-end",
+            "destination_node_id": "node-meemah-zh-end-call",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller's catering or large-order request has been handed off or saved and the conversation is complete."
+            }
+          },
+          {
+            "id": "edge-catering-to-transfer",
+            "destination_node_id": "node-meemah-zh-need-human",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The basic catering details have been collected and the caller should now be connected to staff."
+            }
+          }
+        ]
+      },
+      {
+        "name": "需要人工 / 投诉",
+        "id": "node-meemah-zh-need-human",
+        "type": "conversation",
+        "display_position": {
+          "x": 1614,
+          "y": 2190
+        },
+        "global_node_setting": {
+          "condition": "The caller has a complaint, is upset, asks to speak with staff, raises an urgent allergy or safety issue, asks about delivery, payment, reservations, minimum order, pickup wait time, parking, substitutions, or any policy not confirmed in the KB."
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "处理需要人工接手的情况，例如投诉、严重过敏、明确要找员工、未确认的政策问题。\\n\\n规则：\\n- 语气要冷静、简短、帮得上忙。\\n- 能转接就转接。\\n- 如果转接失败，就收回拨。"
+        },
+        "edges": [
+          {
+            "id": "edge-human-to-callback",
+            "destination_node_id": "node-meemah-zh-callback-backup",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The transfer could not be completed or the caller prefers a callback instead."
+            }
+          },
+          {
+            "id": "edge-human-to-end",
+            "destination_node_id": "node-meemah-zh-end-call",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The request has been handed off or saved and the conversation is complete."
+            }
+          },
+          {
+            "id": "edge-human-to-transfer",
+            "destination_node_id": "node-meemah-zh-transfer-staff",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller should now be connected to staff immediately."
+            }
+          }
+        ]
+      },
+      {
+        "name": "transfer_to_staff",
+        "id": "node-meemah-zh-transfer-staff",
+        "type": "transfer_call",
+        "display_position": {
+          "x": 1638,
+          "y": 2838
+        },
+        "speak_during_execution": false,
+        "ignore_e164_validation": false,
+        "custom_sip_headers": {},
+        "transfer_destination": {
+          "type": "predefined",
+          "number": "+17329062223"
+        },
+        "transfer_option": {
+          "type": "warm_transfer",
+          "show_transferee_as_caller": false,
+          "enable_bridge_audio_cue": false,
+          "on_hold_music": "ringtone",
+          "opt_out_initial_message": false,
+          "opt_out_human_detection": true,
+          "transfer_ring_duration_ms": 20000,
+          "agent_detection_timeout_ms": 15000,
+          "private_handoff_option": {
+            "type": "prompt",
+            "prompt": "简要告诉工作人员来电人是谁、回拨电话是多少，以及为什么要转接；如果是订单，就概括订单内容。"
+          }
+        },
+        "edge": {
+          "destination_node_id": "node-meemah-zh-callback-backup",
+          "id": "edge-transfer-failed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Transfer failed"
+          }
+        }
+      },
+      {
+        "name": "继续处理",
+        "id": "node-meemah-zh-continue-order",
+        "type": "conversation",
+        "display_position": {
+          "x": -42,
+          "y": 2454
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "根据刚才的工具结果，直接继续回答。\\n\\n规则：\\n- 如果查到了靠谱菜单结果，先说确认过的菜品事实，再问下一步。\\n- 如果结果不可靠，就请对方换说法、重说，或者换一道菜。\\n- 不要添加工具里没有的内容。"
+        },
+        "edges": []
+      },
+      {
+        "name": "结束通话",
+        "id": "node-meemah-zh-end-call",
+        "type": "end",
+        "display_position": {
+          "x": 942,
+          "y": 1542
+        },
+        "speak_during_execution": true,
+        "instruction": {
+          "type": "prompt",
+          "text": "礼貌结束通话：感谢致电 MEEMAH，祝您愉快，再见。"
+        }
+      },
+      {
+        "tool_id": "tool-meemah-zh-search-menu-items",
+        "name": "Search Menu Items",
+        "id": "node-meemah-zh-search-menu-items",
+        "type": "function",
+        "tool_type": "local",
+        "display_position": {
+          "x": 750,
+          "y": 2358
+        },
+        "speak_during_execution": false,
+        "speak_after_execution": true,
+        "wait_for_result": true,
+        "args_at_root": false,
+        "timeout_ms": 120000,
+        "description": "Search the MEEMAH menu by the caller's wording and return likely matches, sections, and price previews.",
+        "headers": {},
+        "method": "POST",
+        "query_params": {},
+        "parameter_type": "json",
+        "url": "https://three-packard-expects-turtle.trycloudflare.com/search-menu-items",
+        "response_variables": {
+          "last_menu_search_summary": "$.summary"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "description": "Optional menu section filter."
+            },
+            "query": {
+              "type": "string",
+              "description": "The caller's words for the dish, ingredient, or menu category."
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "else_edge": {
+          "destination_node_id": "node-meemah-zh-continue-order",
+          "id": "node-meemah-zh-search-menu-items-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        }
+      },
+      {
+        "tool_id": "tool-meemah-zh-get-item-details",
+        "name": "Get Item Details",
+        "id": "node-meemah-zh-get-item-details",
+        "type": "function",
+        "tool_type": "local",
+        "display_position": {
+          "x": -450,
+          "y": 1782
+        },
+        "speak_during_execution": false,
+        "speak_after_execution": true,
+        "wait_for_result": true,
+        "args_at_root": false,
+        "timeout_ms": 120000,
+        "description": "Get structured details for a single menu item, including option hints and notes.",
+        "headers": {},
+        "method": "POST",
+        "query_params": {},
+        "parameter_type": "json",
+        "url": "https://three-packard-expects-turtle.trycloudflare.com/get-item-details",
+        "response_variables": {},
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item_id": {
+              "type": "string",
+              "description": "The internal menu item id returned from menu search."
+            }
+          },
+          "required": [
+            "item_id"
+          ]
+        },
+        "else_edge": {
+          "destination_node_id": "node-meemah-zh-continue-order",
+          "id": "node-meemah-zh-get-item-details-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        }
+      },
+      {
+        "tool_id": "tool-meemah-zh-upsert-order-item",
+        "name": "Upsert Order Item",
+        "id": "node-meemah-zh-upsert-order-item",
+        "type": "function",
+        "tool_type": "local",
+        "display_position": {
+          "x": -474,
+          "y": 1974
+        },
+        "speak_during_execution": false,
+        "speak_after_execution": true,
+        "wait_for_result": true,
+        "args_at_root": false,
+        "timeout_ms": 120000,
+        "description": "Create or update the current pickup order draft by adding an item with quantity and options.",
+        "headers": {},
+        "method": "POST",
+        "query_params": {},
+        "parameter_type": "json",
+        "url": "https://three-packard-expects-turtle.trycloudflare.com/upsert-order-item",
+        "response_variables": {
+          "order_session_id": "$.order_session_id",
+          "handoff_summary": "$.order_summary"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "quantity": {
+              "type": "integer"
+            },
+            "notes": {
+              "type": "string"
+            },
+            "size": {
+              "type": "string"
+            },
+            "spice_level": {
+              "type": "string"
+            },
+            "order_session_id": {
+              "type": "string"
+            },
+            "item_id": {
+              "type": "string"
+            },
+            "protein": {
+              "type": "string"
+            },
+            "modifiers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "item_id",
+            "quantity"
+          ]
+        },
+        "else_edge": {
+          "destination_node_id": "node-meemah-zh-continue-order",
+          "id": "node-meemah-zh-upsert-order-item-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        }
+      },
+      {
+        "tool_id": "tool-meemah-zh-remove-order-item",
+        "name": "Remove Order Item",
+        "id": "node-meemah-zh-remove-order-item",
+        "type": "function",
+        "tool_type": "local",
+        "display_position": {
+          "x": -498,
+          "y": 2166
+        },
+        "speak_during_execution": false,
+        "speak_after_execution": true,
+        "wait_for_result": true,
+        "args_at_root": false,
+        "timeout_ms": 120000,
+        "description": "Remove a line item from the current order draft.",
+        "headers": {},
+        "method": "POST",
+        "query_params": {},
+        "parameter_type": "json",
+        "url": "https://three-packard-expects-turtle.trycloudflare.com/remove-order-item",
+        "response_variables": {
+          "handoff_summary": "$.order_summary"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_session_id": {
+              "type": "string"
+            },
+            "line_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_session_id",
+            "line_id"
+          ]
+        },
+        "else_edge": {
+          "destination_node_id": "node-meemah-zh-continue-order",
+          "id": "node-meemah-zh-remove-order-item-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        }
+      },
+      {
+        "tool_id": "tool-meemah-zh-quote-order",
+        "name": "Quote Order",
+        "id": "node-meemah-zh-quote-order",
+        "type": "function",
+        "tool_type": "local",
+        "display_position": {
+          "x": 798,
+          "y": 1926
+        },
+        "speak_during_execution": false,
+        "speak_after_execution": true,
+        "wait_for_result": true,
+        "args_at_root": false,
+        "timeout_ms": 120000,
+        "description": "Return the current order summary and subtotal for the active order session.",
+        "headers": {},
+        "method": "POST",
+        "query_params": {},
+        "parameter_type": "json",
+        "url": "https://three-packard-expects-turtle.trycloudflare.com/quote-order",
+        "response_variables": {
+          "handoff_summary": "$.order_summary"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_session_id": {
+              "type": "string"
+            },
+            "order_type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_session_id"
+          ]
+        },
+        "else_edge": {
+          "destination_node_id": "node-meemah-zh-continue-order",
+          "id": "node-meemah-zh-quote-order-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        }
+      },
+      {
+        "tool_id": "tool-meemah-zh-save-order-lead",
+        "name": "Save Order Lead",
+        "id": "node-meemah-zh-save-order-lead",
+        "type": "function",
+        "tool_type": "local",
+        "display_position": {
+          "x": 726,
+          "y": 2550
+        },
+        "speak_during_execution": false,
+        "speak_after_execution": true,
+        "wait_for_result": true,
+        "args_at_root": false,
+        "timeout_ms": 120000,
+        "description": "Save the confirmed order draft for staff follow-up when there is no live POS integration.",
+        "headers": {},
+        "method": "POST",
+        "query_params": {},
+        "parameter_type": "json",
+        "url": "https://three-packard-expects-turtle.trycloudflare.com/save-order-lead",
+        "response_variables": {
+          "customer_name": "$.customer_name",
+          "customer_phone": "$.phone",
+          "handoff_summary": "$.order_summary"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "customer_name": {
+              "type": "string"
+            },
+            "pickup_time": {
+              "type": "string"
+            },
+            "special_notes": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "order_summary": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "customer_name",
+            "phone",
+            "order_summary"
+          ]
+        },
+        "else_edge": {
+          "destination_node_id": "node-meemah-zh-order-review",
+          "id": "node-meemah-zh-save-order-lead-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        }
+      },
+      {
+        "tool_id": "tool-meemah-zh-save-callback-request",
+        "name": "Save Callback Request",
+        "id": "node-meemah-zh-save-callback-request",
+        "type": "function",
+        "tool_type": "local",
+        "display_position": {
+          "x": 726,
+          "y": 2982
+        },
+        "speak_during_execution": false,
+        "speak_after_execution": true,
+        "wait_for_result": true,
+        "args_at_root": false,
+        "timeout_ms": 120000,
+        "description": "Save a callback request for staff when transfer fails or the caller prefers a callback.",
+        "headers": {},
+        "method": "POST",
+        "query_params": {},
+        "parameter_type": "json",
+        "url": "https://three-packard-expects-turtle.trycloudflare.com/save-callback-request",
+        "response_variables": {
+          "customer_name": "$.customer_name",
+          "customer_phone": "$.phone",
+          "handoff_summary": "$.summary"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string"
+            },
+            "customer_name": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "reason",
+            "customer_name",
+            "phone",
+            "summary"
+          ]
+        },
+        "else_edge": {
+          "destination_node_id": "node-meemah-zh-callback-backup",
+          "id": "node-meemah-zh-save-callback-request-else-edge",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        }
+      }
+    ],
+    "start_node_id": "node-meemah-zh-welcome",
+    "start_speaker": "agent",
+    "model_choice": {
+      "type": "cascading",
+      "model": "gpt-4.1",
+      "high_priority": false
+    },
+    "tool_call_strict_mode": true,
+    "knowledge_base_ids": [],
+    "kb_config": {
+      "top_k": 3,
+      "filter_score": 0.6
+    },
+    "begin_tag_display_position": {
+      "x": 6,
+      "y": 30
+    },
+    "is_published": false,
+    "is_transfer_cf": false
+  }
+}

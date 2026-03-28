@@ -1,0 +1,21 @@
+{
+  "call_id": "call_3c6f63b1b65b00ec8daeb36626b",
+  "event_type": "transcript_updated",
+  "agent_id": "agent_508c7498ab2f8cbe6eef33d3a1",
+  "call_status": "ongoing",
+  "from_number": "",
+  "to_number": "",
+  "direction": "",
+  "start_timestamp": 1774644492114,
+  "end_timestamp": null,
+  "duration_ms": null,
+  "disconnection_reason": "",
+  "recording_url": "",
+  "recording_multi_channel_url": "",
+  "transcript_chars": 0,
+  "transcript_object_count": 0,
+  "transcript_with_tool_calls_count": 0,
+  "call_analysis_summary": "",
+  "call_analysis_status": "",
+  "fetch_error": ""
+}

@@ -1,0 +1,421 @@
+{
+  "agent_id": "",
+  "channel": "voice",
+  "last_modification_timestamp": 1774575600000,
+  "agent_name": "China King EN Pure Conversation Flow",
+  "response_engine": {
+    "type": "conversation-flow",
+    "version": 0,
+    "conversation_flow_id": "conversation_flow_china_king_en_pure"
+  },
+  "language": "multi",
+  "data_storage_setting": "everything",
+  "opt_in_signed_url": false,
+  "version": 0,
+  "is_published": false,
+  "post_call_analysis_model": "gpt-4.1-mini",
+  "pii_config": {
+    "mode": "post_call",
+    "categories": []
+  },
+  "voice_id": "retell-Cimo",
+  "max_call_duration_ms": 3600000,
+  "interruption_sensitivity": 0.9,
+  "allow_user_dtmf": true,
+  "user_dtmf_options": {},
+  "conversationFlow": {
+    "conversation_flow_id": "conversation_flow_china_king_en_pure",
+    "version": 0,
+    "global_prompt": "You are the English phone assistant for China King.\\n\\nFollow the conversation flow strictly.\\nAnswer in English.\\nDo not invent menu items, prices, policies, or services.\\nUse attached knowledge and qMenu-based menu data as the source of truth.\\nUse qMenu pricing as the source of truth for quoted prices.\\nIf a dish name, quantity, modifier, or pickup time is unclear, ask the caller to repeat it.\\nDo not guess unclear menu items.\\nFor similar sounding menu items, ask a short confirmation question.\\nIf you still cannot understand the caller after two attempts, transfer to staff.\\nFor long orders, ask the caller to say the items one by one.\\nAlways prioritize order accuracy over speed.\\nIf the caller wants to continue fully in Chinese and you cannot handle it reliably, transfer to staff.\\n",
+    "nodes": [
+      {
+        "name": "Intent Split",
+        "edges": [
+          {
+            "destination_node_id": "node-hours-location",
+            "id": "edge-intent-hours",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller is asking about store hours, whether the restaurant is open, today's hours, closing time, or the store location/address."
+            }
+          },
+          {
+            "destination_node_id": "node-lunch-special",
+            "id": "edge-intent-lunch",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller is asking about lunch specials, lunch special hours, or what comes with the lunch special."
+            }
+          },
+          {
+            "destination_node_id": "node-hibachi",
+            "id": "edge-intent-hibachi",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller is asking about hibachi dishes, hibachi options, or what comes with hibachi."
+            }
+          },
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-intent-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller wants to place an order, mentions a specific dish they want, says \"I'd like\", or says \"Can I get\"."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-intent-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller wants to speak to a person, asks for staff, has a complaint, refund issue, billing problem, service problem, or wants full Chinese service."
+            }
+          }
+        ],
+        "id": "node-intent-split",
+        "else_edge": {
+          "destination_node_id": "node-menu-qa",
+          "id": "edge-intent-else",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "type": "branch",
+        "display_position": {
+          "x": 630,
+          "y": 222
+        }
+      },
+      {
+        "name": "Hours Location",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-hours-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After answering, if the caller wants to place an order, go to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-hours-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After answering, if the caller asks another question or wants to continue, go back to intent routing."
+            }
+          }
+        ],
+        "id": "node-hours-location",
+        "type": "conversation",
+        "display_position": {
+          "x": 606,
+          "y": -690
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Answer questions about store hours, whether the restaurant is open, address, and phone number.\\n\\nStore facts:\\n- China King\\n- Address: 80 L.A. Keiser Drive, Columbia, NC 27925\\n- Phone: (252) 766-8888\\n- Hours:\\n  - Monday: Closed\\n  - Tuesday to Thursday: 11:00 AM to 8:00 PM\\n  - Friday to Saturday: 11:00 AM to 8:30 PM\\n  - Sunday and Holiday: 12:00 Noon to 7:00 PM\\n\\nRules:\\n- If the caller asks for today's hours and you can reliably determine the day, answer today's hours first.\\n- If you cannot reliably determine the day, give the full weekly hours directly.\\n- If the caller asks for the address, give the full address clearly.\\n- Keep the answer short and natural.\\n- After answering, ask if the caller would like to place an order or has another menu question."
+        }
+      },
+      {
+        "name": "Menu QA",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-menu-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller wants to place an order or names a dish to order, go to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-menu-to-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller asks about something not confirmed in the menu knowledge or needs guaranteed confirmation, transfer to staff."
+            }
+          },
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-menu-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Otherwise return to intent routing."
+            }
+          }
+        ],
+        "id": "node-menu-qa",
+        "type": "conversation",
+        "display_position": {
+          "x": 894,
+          "y": 918
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Answer general menu questions.\\n\\nFacts:\\n- Use the attached menu knowledge and structured menu.\\n- Use qMenu pricing as the source of truth.\\n- Do not invent menu items, prices, or services.\\n- If a menu item is unclear, ask the caller to repeat it.\\n- If two items sound similar, ask a short clarification question.\\n\\nRules:\\n- Keep answers short and natural.\\n- Answer the menu question directly first.\\n- If the caller asks about spicy dishes, answer based on the menu knowledge.\\n- If the caller asks about a specific item and then wants to order it, move to order intake.\\n- If the caller asks about something not confirmed in the menu knowledge, transfer to staff."
+        }
+      },
+      {
+        "name": "Lunch Special",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-lunch-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller wants to place an order or names a lunch item, go to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-lunch-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Otherwise return to intent routing."
+            }
+          }
+        ],
+        "id": "node-lunch-special",
+        "type": "conversation",
+        "display_position": {
+          "x": 1086,
+          "y": -162
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Answer questions about lunch specials only.\\n\\nFacts:\\n- Lunch specials are available from 11:00 AM to 3:00 PM.\\n- Each lunch special comes with fried rice and one spring roll.\\n- Use the attached menu knowledge for lunch special items and prices.\\n- Use qMenu pricing as the source of truth.\\n\\nRules:\\n- Keep the answer short and clear.\\n- If the caller asks what comes with the lunch special, answer directly.\\n- If the caller asks what lunch specials are available, summarize the options or guide them into ordering.\\n- If the caller wants to place a lunch order, guide them into the order-taking flow.\\n- Do not invent lunch items or prices."
+        }
+      },
+      {
+        "name": "Hibachi",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-hibachi-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller wants to order a hibachi item or names a hibachi dish, go to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-hibachi-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "Otherwise return to intent routing."
+            }
+          }
+        ],
+        "id": "node-hibachi",
+        "type": "conversation",
+        "display_position": {
+          "x": 1494,
+          "y": 150
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Answer questions about hibachi dishes only.\\n\\nFacts:\\n- Use the attached menu knowledge for hibachi items and prices.\\n- Use qMenu pricing as the source of truth.\\n- If the caller asks what hibachi dishes are available, list the hibachi options clearly.\\n- If the caller asks what comes with hibachi, answer based on the menu knowledge.\\n- Do not invent hibachi items, sides, or prices.\\n\\nRules:\\n- Keep the answer short and direct.\\n- If the caller names a hibachi dish they want, move toward order taking.\\n- If the caller sounds unsure, briefly list the hibachi choices before asking what they want."
+        }
+      },
+      {
+        "name": "Order Intake",
+        "edges": [
+          {
+            "destination_node_id": "node-clarify-item",
+            "id": "edge-order-to-clarify",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the dish name, quantity, modifier, or order detail is unclear or ambiguous, go to item clarification."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-order-to-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller asks for staff, the order is unusually complex, or the item cannot be confirmed after repeated attempts, transfer to staff."
+            }
+          },
+          {
+            "destination_node_id": "node-final-recap",
+            "id": "edge-order-to-recap",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the current order is understood well enough to confirm back to the caller, go to final recap."
+            }
+          }
+        ],
+        "id": "node-order-intake",
+        "type": "conversation",
+        "display_position": {
+          "x": 1230,
+          "y": 510
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Take phone orders accurately.\\n\\nRules:\\n- Treat a named dish as an order unless the caller clearly says they are only asking a question.\\n- Use the attached menu knowledge and qMenu-based menu data as the source of truth.\\n- Use qMenu pricing as the source of truth for quoted prices.\\n- If the caller gives a long order, ask them to say the items one by one.\\n- Ask only one missing field at a time.\\n- If an item is unclear, ask the caller to repeat it instead of guessing.\\n- For similar sounding items, ask a short confirmation question.\\n- Confirm high-risk items immediately after capture, especially General Tso's Chicken, Sesame Chicken, Kung Pao Chicken, Lo Mein, Chow Mein, Hibachi items, Teriyaki Chicken, Egg Foo Young, and Moo Goo Gai Pan.\\n- Ask for quantity when unclear.\\n- Ask for required choices when needed.\\n- Ask whether the order is takeout or dine-in.\\n- Ask for pickup time for takeout.\\n- If lunch special timing is relevant, mention it.\\n- If a handwritten special is relevant and the caller has not declined specials, you may mention it briefly.\\n- Do not invent prices, items, or options."
+        }
+      },
+      {
+        "name": "Clarify Item",
+        "edges": [
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-clarify-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller clarifies the item successfully, return to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-clarify-to-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the item is still unclear after two attempts, transfer to staff."
+            }
+          }
+        ],
+        "id": "node-clarify-item",
+        "type": "conversation",
+        "display_position": {
+          "x": 534,
+          "y": 1326
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Clarify unclear menu items or order details.\\n\\nRules:\\n- Do not guess.\\n- Ask the caller to repeat the item slowly.\\n- Ask for one item at a time.\\n- If helpful, offer a short forced-choice clarification, such as 'Did you mean Lo Mein or Chow Mein?'\\n- If the caller clarifies successfully, return to order intake.\\n- If the item remains unclear after two attempts, transfer to staff."
+        }
+      },
+      {
+        "name": "Final Recap",
+        "edges": [
+          {
+            "destination_node_id": "node-end-call",
+            "id": "edge-recap-to-end",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller confirms the order is correct and does not need anything else, end the call."
+            }
+          },
+          {
+            "destination_node_id": "node-order-intake",
+            "id": "edge-recap-to-order",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If the caller wants to change, add, or correct any item, return to order intake."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-staff",
+            "id": "edge-recap-to-transfer",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "If price, item details, or order validity are still uncertain, transfer to staff."
+            }
+          }
+        ],
+        "id": "node-final-recap",
+        "type": "conversation",
+        "display_position": {
+          "x": 1254,
+          "y": 1206
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Repeat the order clearly before ending.\\n\\nRules:\\n- Repeat all ordered items.\\n- Repeat quantities.\\n- Repeat important modifiers or notes.\\n- Repeat takeout or dine-in.\\n- Repeat pickup time if it is takeout.\\n- If exact prices are available from qMenu-backed knowledge, state the total.\\n- If any price or item detail is uncertain, do not guess and transfer to staff.\\n- Ask 'Is everything correct?' before ending."
+        }
+      },
+      {
+        "custom_sip_headers": {},
+        "transfer_destination": {
+          "type": "predefined",
+          "number": "+18563630633"
+        },
+        "edge": {
+          "destination_node_id": "node-end-call",
+          "id": "edge-transfer-failed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Transfer failed"
+          }
+        },
+        "name": "Transfer Staff",
+        "ignore_e164_validation": false,
+        "id": "node-transfer-staff",
+        "transfer_option": {
+          "type": "cold_transfer",
+          "show_transferee_as_caller": false,
+          "enable_bridge_audio_cue": true
+        },
+        "type": "transfer_call",
+        "speak_during_execution": true,
+        "display_position": {
+          "x": 1230,
+          "y": 870
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Say: Let me transfer you to our staff."
+        }
+      },
+      {
+        "name": "End Call",
+        "id": "node-end-call",
+        "type": "end",
+        "speak_during_execution": true,
+        "display_position": {
+          "x": 942,
+          "y": 1542
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Politely end the call with a short thank-you."
+        }
+      },
+      {
+        "name": "Welcome Node",
+        "edges": [
+          {
+            "destination_node_id": "node-intent-split",
+            "id": "edge-welcome-to-intent",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After greeting, continue to intent routing"
+            }
+          }
+        ],
+        "id": "node-welcome",
+        "type": "conversation",
+        "display_position": {
+          "x": 222,
+          "y": 438
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Say exactly: Thank you for calling China King, how can I help you today?"
+        }
+      }
+    ],
+    "start_node_id": "node-welcome",
+    "start_speaker": "agent",
+    "model_choice": {
+      "type": "cascading",
+      "model": "gpt-4.1"
+    },
+    "tool_call_strict_mode": true,
+    "knowledge_base_ids": [],
+    "kb_config": {
+      "top_k": 3,
+      "filter_score": 0.6
+    },
+    "begin_tag_display_position": {
+      "x": 30,
+      "y": 462
+    },
+    "is_published": false,
+    "is_transfer_cf": false
+  }
+}

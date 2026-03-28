@@ -1,0 +1,788 @@
+{
+  "restaurant": {
+    "name": "MEEMAH",
+    "cuisine": [
+      "Chinese",
+      "Malaysian"
+    ],
+    "service_type": "take-out",
+    "phones": [
+      "(732) 906-2223",
+      "(732) 548-0323"
+    ],
+    "common_allergen_hints": [
+      "shellfish",
+      "fish",
+      "peanut",
+      "egg",
+      "sesame",
+      "soy",
+      "wheat",
+      "shrimp paste"
+    ],
+    "notes": [
+      "Catering is available for all occasions.",
+      "Lunch specials are served Tuesday through Saturday from 11:30 AM to 3:30 PM except holidays.",
+      "Lunch specials include a choice of soup or salad and a choice of rice.",
+      "Hot and spicy items are marked on the menu.",
+      "Extra Moo Shu pancakes cost $0.30 each."
+    ]
+  },
+  "items": [
+    {
+      "id": "LS-01",
+      "section": "Lunch Specials",
+      "category": "lunch_special",
+      "name": "Sauteed Mixed Vegetables",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 9.25
+        }
+      ],
+      "allergen_hints": [],
+      "dietary_hints": [
+        "lunch special"
+      ],
+      "notes": [
+        "Includes soup or salad and rice choice during lunch special hours."
+      ]
+    },
+    {
+      "id": "LS-13",
+      "section": "Lunch Specials",
+      "category": "lunch_special",
+      "name": "Sesame Chicken",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [
+        "chicken",
+        "white meat chicken"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 9.55
+        },
+        {
+          "label": "white meat",
+          "price": 10.55
+        }
+      ],
+      "allergen_hints": [
+        "sesame"
+      ],
+      "dietary_hints": [
+        "lunch special"
+      ],
+      "notes": [
+        "White meat costs extra."
+      ]
+    },
+    {
+      "id": "LS-14",
+      "section": "Lunch Specials",
+      "category": "lunch_special",
+      "name": "General Tso's Chicken",
+      "spicy_marked": true,
+      "size_options": [],
+      "protein_choices": [
+        "chicken",
+        "white meat chicken"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 9.55
+        },
+        {
+          "label": "white meat",
+          "price": 10.55
+        }
+      ],
+      "allergen_hints": [],
+      "dietary_hints": [
+        "lunch special"
+      ],
+      "notes": [
+        "White meat costs extra."
+      ]
+    },
+    {
+      "id": "LS-23",
+      "section": "Lunch Specials",
+      "category": "lunch_special",
+      "name": "Mei Fun, Chow Fun or Lo Mein",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [
+        "chicken",
+        "shrimp",
+        "beef",
+        "pork",
+        "vegetables"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 9.55
+        }
+      ],
+      "allergen_hints": [
+        "soy",
+        "wheat"
+      ],
+      "dietary_hints": [
+        "lunch special"
+      ],
+      "notes": [
+        "This lunch special does not include rice."
+      ]
+    },
+    {
+      "id": "N-01",
+      "section": "Noodles",
+      "category": "noodles",
+      "name": "Fried Kway Teow",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 12.95
+        }
+      ],
+      "allergen_hints": [
+        "shrimp",
+        "squid",
+        "egg",
+        "soy"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Malaysian stir-fried flat rice noodles with shrimp and squid."
+      ]
+    },
+    {
+      "id": "N-02",
+      "section": "Noodles",
+      "category": "noodles",
+      "name": "Lo Mein",
+      "spicy_marked": false,
+      "size_options": [
+        "small",
+        "large"
+      ],
+      "protein_choices": [
+        "chicken",
+        "pork",
+        "vegetables",
+        "beef",
+        "shrimp"
+      ],
+      "variants": [
+        {
+          "size": "small",
+          "group": "chicken_pork_vegetables",
+          "price": 7.75
+        },
+        {
+          "size": "large",
+          "group": "chicken_pork_vegetables",
+          "price": 11.75
+        },
+        {
+          "size": "small",
+          "group": "beef_shrimp",
+          "price": 7.95
+        },
+        {
+          "size": "large",
+          "group": "beef_shrimp",
+          "price": 11.95
+        }
+      ],
+      "allergen_hints": [
+        "soy",
+        "wheat"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Price depends on size and protein group."
+      ]
+    },
+    {
+      "id": "N-03",
+      "section": "Noodles",
+      "category": "noodles",
+      "name": "Singapore Chow Mei Fun",
+      "spicy_marked": true,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 12.95
+        }
+      ],
+      "allergen_hints": [
+        "shrimp",
+        "chicken",
+        "egg",
+        "curry"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Stir-fried mei fun with shrimp, chicken, vegetables, and curry flavor."
+      ]
+    },
+    {
+      "id": "N-04",
+      "section": "Noodles",
+      "category": "noodles",
+      "name": "Pad Thai",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [
+        "chicken",
+        "shrimp",
+        "vegetable"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 12.95
+        }
+      ],
+      "allergen_hints": [
+        "peanut",
+        "tofu"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Topped with ground peanuts."
+      ]
+    },
+    {
+      "id": "NS-01",
+      "section": "Noodle Soup",
+      "category": "noodle_soup",
+      "name": "Tom Yum Seafood Mei Fun Soup",
+      "spicy_marked": true,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 11.95
+        }
+      ],
+      "allergen_hints": [
+        "seafood"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Thai-style seafood noodle soup."
+      ]
+    },
+    {
+      "id": "NS-02",
+      "section": "Noodle Soup",
+      "category": "noodle_soup",
+      "name": "Steamed Dumpling Noodle Soup",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [
+        "mei fun",
+        "chow fun"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 10.25
+        }
+      ],
+      "allergen_hints": [
+        "wheat"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Choice of mei fun or chow fun."
+      ]
+    },
+    {
+      "id": "R-01",
+      "section": "Rice",
+      "category": "rice",
+      "name": "House Special Fried Rice",
+      "spicy_marked": false,
+      "size_options": [
+        "small",
+        "large"
+      ],
+      "protein_choices": [],
+      "variants": [
+        {
+          "size": "small",
+          "price": 7.95
+        },
+        {
+          "size": "large",
+          "price": 11.95
+        }
+      ],
+      "allergen_hints": [
+        "egg",
+        "soy"
+      ],
+      "dietary_hints": [],
+      "notes": []
+    },
+    {
+      "id": "R-02",
+      "section": "Rice",
+      "category": "rice",
+      "name": "Fried Rice",
+      "spicy_marked": false,
+      "size_options": [
+        "small",
+        "large"
+      ],
+      "protein_choices": [
+        "chicken",
+        "roast pork",
+        "beef",
+        "shrimp"
+      ],
+      "variants": [
+        {
+          "size": "small",
+          "group": "chicken_roast_pork",
+          "price": 7.75
+        },
+        {
+          "size": "large",
+          "group": "chicken_roast_pork",
+          "price": 11.25
+        },
+        {
+          "size": "small",
+          "group": "beef_shrimp",
+          "price": 7.95
+        },
+        {
+          "size": "large",
+          "group": "beef_shrimp",
+          "price": 11.95
+        }
+      ],
+      "allergen_hints": [
+        "egg",
+        "soy"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Price depends on size and protein group."
+      ]
+    },
+    {
+      "id": "CM-01",
+      "section": "Chow Mein",
+      "category": "chow_mein",
+      "name": "Chicken Chow Mein",
+      "spicy_marked": false,
+      "size_options": [
+        "small",
+        "large"
+      ],
+      "protein_choices": [
+        "chicken"
+      ],
+      "variants": [
+        {
+          "size": "small",
+          "price": 8.25
+        },
+        {
+          "size": "large",
+          "price": 12.95
+        }
+      ],
+      "allergen_hints": [
+        "soy",
+        "wheat"
+      ],
+      "dietary_hints": [],
+      "notes": []
+    },
+    {
+      "id": "SD-01",
+      "section": "Special Diet Menu",
+      "category": "special_diet",
+      "name": "Steamed White Meat Chicken with Broccoli and Cauliflower",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [
+        "white meat chicken"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 12.95
+        }
+      ],
+      "allergen_hints": [],
+      "dietary_hints": [
+        "special diet",
+        "no sugar",
+        "no salt",
+        "no cornstarch"
+      ],
+      "notes": []
+    },
+    {
+      "id": "F-01",
+      "section": "Fish",
+      "category": "fish",
+      "name": "Fish Fillets Thai Style",
+      "spicy_marked": true,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 19.75
+        }
+      ],
+      "allergen_hints": [
+        "fish"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Crispy flounder fillets in Thai sauce over steamed vegetables."
+      ]
+    },
+    {
+      "id": "VT-01",
+      "section": "Vegetable / Tofu",
+      "category": "vegetable_tofu",
+      "name": "Chinese Eggplant Belacan",
+      "spicy_marked": true,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 14.75
+        }
+      ],
+      "allergen_hints": [
+        "shrimp paste"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Belacan is Malaysian shrimp paste."
+      ]
+    },
+    {
+      "id": "VT-02",
+      "section": "Vegetable / Tofu",
+      "category": "vegetable_tofu",
+      "name": "Malaysian Buddhist Delight",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 14.75
+        }
+      ],
+      "allergen_hints": [],
+      "dietary_hints": [
+        "vegetable-forward"
+      ],
+      "notes": []
+    },
+    {
+      "id": "VT-03",
+      "section": "Vegetable / Tofu",
+      "category": "vegetable_tofu",
+      "name": "Tofu Home Style",
+      "spicy_marked": true,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 13.75
+        }
+      ],
+      "allergen_hints": [
+        "tofu"
+      ],
+      "dietary_hints": [
+        "vegetarian-friendly"
+      ],
+      "notes": [
+        "Fried tofu with vegetables in tangy spicy sauce."
+      ]
+    },
+    {
+      "id": "SP-01",
+      "section": "Sizzling Platter",
+      "category": "sizzling_platter",
+      "name": "Tofu with Vegetables",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 15.75
+        }
+      ],
+      "allergen_hints": [],
+      "dietary_hints": [
+        "sizzling platter"
+      ],
+      "notes": []
+    },
+    {
+      "id": "B-01",
+      "section": "Beef",
+      "category": "beef",
+      "name": "Beef with Broccoli",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [
+        "beef"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 15.25
+        }
+      ],
+      "allergen_hints": [
+        "soy"
+      ],
+      "dietary_hints": [],
+      "notes": []
+    },
+    {
+      "id": "P-01",
+      "section": "Pork",
+      "category": "pork",
+      "name": "Moo Shu Pork",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [
+        "pork"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 13.55
+        }
+      ],
+      "allergen_hints": [
+        "wheat"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Includes two pancakes.",
+        "Extra pancakes cost $0.30 each."
+      ]
+    },
+    {
+      "id": "SF-01",
+      "section": "Seafood",
+      "category": "seafood",
+      "name": "Golden Ginger Prawns",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [
+        "prawns"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 18.55
+        }
+      ],
+      "allergen_hints": [
+        "shellfish"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Jumbo shrimp with young ginger and string beans."
+      ]
+    },
+    {
+      "id": "SF-02",
+      "section": "Seafood",
+      "category": "seafood",
+      "name": "Shrimp with Garlic Sauce",
+      "spicy_marked": true,
+      "size_options": [],
+      "protein_choices": [
+        "shrimp"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 15.55
+        }
+      ],
+      "allergen_hints": [
+        "shellfish"
+      ],
+      "dietary_hints": [],
+      "notes": []
+    },
+    {
+      "id": "A-01",
+      "section": "Appetizers",
+      "category": "appetizers",
+      "name": "Egg Roll",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "single",
+          "price": 2.55
+        }
+      ],
+      "allergen_hints": [
+        "wheat"
+      ],
+      "dietary_hints": [],
+      "notes": []
+    },
+    {
+      "id": "A-02",
+      "section": "Appetizers",
+      "category": "appetizers",
+      "name": "Malaysian Satay",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [
+        "chicken",
+        "beef"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 9.95
+        }
+      ],
+      "allergen_hints": [
+        "peanut"
+      ],
+      "dietary_hints": [],
+      "notes": [
+        "Served with peanut sauce."
+      ]
+    },
+    {
+      "id": "A-03",
+      "section": "Appetizers",
+      "category": "appetizers",
+      "name": "Coconut Prawns",
+      "spicy_marked": false,
+      "size_options": [],
+      "protein_choices": [],
+      "variants": [
+        {
+          "label": "four prawns",
+          "price": 11.75
+        }
+      ],
+      "allergen_hints": [
+        "shellfish"
+      ],
+      "dietary_hints": [],
+      "notes": []
+    },
+    {
+      "id": "S-01",
+      "section": "Soup",
+      "category": "soup",
+      "name": "Hot and Sour Soup",
+      "spicy_marked": true,
+      "size_options": [
+        "small",
+        "large"
+      ],
+      "protein_choices": [],
+      "variants": [
+        {
+          "size": "small",
+          "price": 3.75
+        },
+        {
+          "size": "large",
+          "price": 5.25
+        }
+      ],
+      "allergen_hints": [],
+      "dietary_hints": [],
+      "notes": []
+    },
+    {
+      "id": "PL-01",
+      "section": "Poultry",
+      "category": "poultry",
+      "name": "General Tso's Chicken",
+      "spicy_marked": true,
+      "size_options": [],
+      "protein_choices": [
+        "chicken",
+        "white meat chicken"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 14.25
+        },
+        {
+          "label": "white meat",
+          "price": 15.75
+        }
+      ],
+      "allergen_hints": [],
+      "dietary_hints": [],
+      "notes": [
+        "White meat costs extra."
+      ]
+    },
+    {
+      "id": "PL-02",
+      "section": "Poultry",
+      "category": "poultry",
+      "name": "Curry Chicken",
+      "spicy_marked": true,
+      "size_options": [],
+      "protein_choices": [
+        "white meat chicken"
+      ],
+      "variants": [
+        {
+          "label": "regular",
+          "price": 15.75
+        }
+      ],
+      "allergen_hints": [],
+      "dietary_hints": [],
+      "notes": [
+        "Boneless white meat chicken with vegetables."
+      ]
+    }
+  ]
+}

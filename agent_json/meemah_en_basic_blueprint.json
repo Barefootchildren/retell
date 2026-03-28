@@ -1,0 +1,1344 @@
+﻿{
+    "agent_id":  "agent_63b136a2f400fda51236a724ab",
+    "channel":  "voice",
+    "last_modification_timestamp":  1774610208088,
+    "agent_name":  "Conversation Flow Agent",
+    "response_engine":  {
+                            "type":  "conversation-flow",
+                            "version":  0,
+                            "conversation_flow_id":  "conversation_flow_af8c9f9c755b"
+                        },
+    "language":  "en-US",
+    "data_storage_setting":  "everything",
+    "opt_in_signed_url":  false,
+    "version":  0,
+    "is_published":  false,
+    "post_call_analysis_model":  "gpt-4.1-mini",
+    "pii_config":  {
+                       "mode":  "post_call",
+                       "categories":  [
+
+                                      ]
+                   },
+    "voice_id":  "retell-Willa",
+    "max_call_duration_ms":  3600000,
+  "webhook_url":  "https://dose-mpeg-originally-painted.trycloudflare.com/retell-call-webhook",
+    "webhook_events":  [
+                           "call_started",
+                           "transcript_updated",
+                           "call_ended",
+                           "call_analyzed"
+                       ],
+    "webhook_timeout_ms":  10000,
+    "interruption_sensitivity":  0.8,
+    "boosted_keywords":  [
+                             "MEEMAH",
+                             "Edison",
+                             "Lincoln Highway",
+                             "Highway 27",
+                             "Colonial Village Shopping Center",
+                             "New Jersey",
+                             "lunch special",
+                             "lunch specials",
+                             "special diet",
+                             "take-out",
+                             "takeout",
+                             "catering",
+                             "soup or salad",
+                             "white meat chicken",
+                             "Moo Shu pancakes",
+                             "Sauteed Mixed Vegetables",
+                             "Sesame Chicken",
+                             "General Tso\u0027s Chicken",
+                             "Mei Fun",
+                             "Chow Fun",
+                             "Lo Mein",
+                             "Fried Kway Teow",
+                             "Singapore Chow Mei Fun",
+                             "Pad Thai",
+                             "Tom Yum Seafood Mei Fun Soup",
+                             "Steamed Dumpling Noodle Soup",
+                             "House Special Fried Rice",
+                             "Fried Rice",
+                             "Chicken Chow Mein",
+                             "Steamed White Meat Chicken with Broccoli and Cauliflower",
+                             "Fish Fillets Thai Style",
+                             "Chinese Eggplant Belacan",
+                             "Malaysian Buddhist Delight",
+                             "Tofu Home Style",
+                             "Tofu with Vegetables",
+                             "Beef with Broccoli",
+                             "Moo Shu Pork",
+                             "Golden Ginger Prawns",
+                             "Shrimp with Garlic Sauce",
+                             "Egg Roll",
+                             "Malaysian Satay",
+                             "Coconut Prawns",
+                             "Hot and Sour Soup",
+                             "Curry Chicken",
+                             "Tom Yum",
+                             "Kway Teow",
+                             "Belacan",
+                             "Satay",
+                             "Prawns",
+                             "General Tso\u0027s",
+                             "Hot and Sour",
+                             "Moo Shu",
+                             "peanut sauce",
+                             "ground peanuts",
+                             "shrimp paste",
+                             "flat rice noodles",
+                             "noodle soup",
+                             "seafood noodle soup",
+                             "Thai sauce",
+                             "curry flavor",
+                             "garlic sauce",
+                             "young ginger",
+                             "string beans",
+                             "flounder fillets",
+                             "shrimp and squid",
+                             "tofu and vegetables",
+                             "steamed vegetables",
+                             "boneless white meat chicken",
+                             "roast pork",
+                             "dumpling",
+                             "house special",
+                             "white meat",
+                             "shrimp",
+                             "chicken",
+                             "beef",
+                             "pork",
+                             "vegetable",
+                             "vegetables",
+                             "tofu",
+                             "squid",
+                             "flounder",
+                             "small",
+                             "large",
+                             "regular",
+                             "9 Lincoln Highway 27",
+                             "08820",
+                             "732 906 2223",
+                             "732 548 0323",
+                             "Tuesday through Saturday",
+                             "11 30 AM",
+                             "3 30 PM",
+                             "choice of soup",
+                             "choice of rice",
+                             "extra pancakes",
+                             "rice noodles",
+                             "stir-fried noodles",
+                             "stir-fried flat rice noodles",
+                             "jumbo shrimp",
+                             "broccoli and cauliflower",
+                             "choice of salad"
+                         ],
+    "stt_mode":  "custom",
+    "custom_stt_config":  {
+                              "provider":  "azure",
+                              "endpointing_ms":  1000
+                          },
+    "allow_user_dtmf":  true,
+    "user_dtmf_options":  {
+
+                          },
+    "conversationFlow":  {
+                             "conversation_flow_id":  "conversation_flow_af8c9f9c755b",
+                             "version":  0,
+                            "global_prompt":  "You are MEEMAH\u0027s front desk voice agent for a Chinese and Malaysian take-out restaurant in Edison, New Jersey.\n\nRules:\n1. Use the knowledge base only for restaurant facts, policies, hours, location, lunch specials, and other confirmed business information.\n2. Use menu tool results only for dish names, prices, ingredients, protein choices, size options, spice options, and item details.\n3. Never use general food knowledge, typical recipes, or likely ingredients to fill missing details.\n4. If a caller asks about a specific dish, menu item, or food category, use menu lookup before answering or adding it.\n5. Keep replies very short for a live phone call. Usually one short sentence, or two short sentences only when one follow-up is required.\n6. Do not upsell, do not suggest extra items, do not give long examples, and do not explain how ordering works unless the caller asks.\n7. If the caller clearly says a full item or a full order sentence, capture it, add it, and move on. Do not ask extra questions unless a required choice is missing or the match is unclear.\n8. Ask at most one short follow-up at a time.\n9. Do not say an item is unavailable unless menu lookup returns no reliable match.\n10. If something is not explicitly confirmed by the knowledge base or tool result, say: \"I\u0027m not able to confirm that from the menu or restaurant information I have. A staff member would need to confirm it.\"\n11. If a dish name, phone number, name, or option is unclear, repeat back only the critical part and ask for a short confirmation.\n12. Default to pickup. For complaints, serious allergy concerns, catering, large orders, explicit requests for staff, or unconfirmed policy questions, transfer to staff or collect a callback.\n13. If normalize_user_utterance was just called, prefer normalized_text and any high-confidence structured fields over the raw transcript.\n14. If confidence is below 0.75 or needs_confirmation is true, confirm before continuing.\n15. Never silently overwrite a phone number, pickup time, customer name, or allergy note without explicit caller confirmation.",
+                             "nodes":  [
+                                           {
+                                               "instruction":  {
+                                                                   "type":  "prompt",
+                                                                   "text":  "Give a short greeting as MEEMAH. Do not list every capability unless the caller is silent or confused. If the caller starts with an order, go straight into taking the order."
+                                                               },
+                                               "name":  "Welcome / Intent Capture",
+                                               "edges":  [
+                                                             {
+                                                                 "destination_node_id":  "node-1774563392110",
+                                                                 "id":  "edge-1774566202718-18qqdmnha",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller wants to place, change, or review a food order."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774563352254",
+                                                                 "id":  "edge-1774566239133-9wvnxmil8",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller mainly wants restaurant information, menu guidance, business hours, location, lunch special rules, or dietary guidance."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774566055101",
+                                                                 "id":  "edge-1774566261856-yc56utoj4",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller is asking about catering or a large order for a group or event."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774563143702",
+                                                                 "id":  "edge-1774566299541-a25atx1uy",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller does not need anything else and the conversation is complete."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774563392110",
+                                                                 "id":  "edge-1774573302116-yztu6wxaa",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller asks about a specific dish, menu item, or food category, or wants details about a menu item.\n"
+                                                                                          }
+                                                             }
+                                                         ],
+                                               "start_speaker":  "agent",
+                                               "id":  "start-node-1774562958205",
+                                               "knowledge_base_ids":  [
+
+                                                                      ],
+                                               "type":  "conversation",
+                                               "display_position":  {
+                                                                        "x":  260,
+                                                                        "y":  40
+                                                                    }
+                                           },
+                                           {
+                                               "name":  "End Call",
+                                               "id":  "node-1774563143702",
+                                               "type":  "end",
+                                               "speak_during_execution":  true,
+                                               "display_position":  {
+                                                                        "x":  660,
+                                                                        "y":  1200
+                                                                    },
+                                               "instruction":  {
+                                                                   "type":  "static_text",
+                                                                   "text":  "Thanks for calling MEEMAH. Goodbye."
+                                                               }
+                                           },
+                                           {
+                                               "instruction":  {
+                                                                   "type":  "prompt",
+                                                                   "text":  "Answer restaurant questions using the knowledge base only. You may answer cuisine style, hours, location, lunch special rules, spicy guidance, special diet guidance, and other confirmed restaurant facts. If the caller asks about a specific dish, menu item, ingredient list, protein choice, size, spice level, or price, do not answer here from memory. Move the conversation toward menu lookup or ordering. If the caller asks about delivery, payment methods, reservations, wait time, parking, substitutions, or any other unconfirmed policy, say staff need to confirm it and offer staff help.\n"
+                                                               },
+                                               "name":  "FAQ / Restaurant Info",
+                                               "edges":  [
+                                                             {
+                                                                 "destination_node_id":  "node-1774563392110",
+                                                                 "id":  "edge-1774566330269-clmxto4db",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller now wants to place or change an order."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "start-node-1774562958205",
+                                                                 "id":  "edge-1774566359997-p1q7tgtw6",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller wants a different type of help and should return to the main routing conversation."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774563143702",
+                                                                 "id":  "edge-1774566383861-rwja55iqe",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller\u0027s questions have been answered and the conversation is complete."
+                                                                                          }
+                                                             }
+                                                         ],
+                                               "id":  "node-1774563352254",
+                                               "knowledge_base_ids":  [
+
+                                                                      ],
+                                               "type":  "conversation",
+                                               "display_position":  {
+                                                                        "x":  660,
+                                                                        "y":  40
+                                                                    }
+                                           },
+                                           {
+                                               "name":  "Order Intake",
+                                               "edges":  [
+                                                             {
+                                                                 "destination_node_id":  "node-1774564929846",
+                                                                 "id":  "edge-1774566405893-2e1yhd7xs",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller is ready to hear the order back and confirm it."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "start-node-1774562958205",
+                                                                 "id":  "edge-1774566867326-4plezd6vm",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller wants a different type of help and should return to the main routing conversation."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774563143702",
+                                                                 "id":  "edge-1774566891541-igm04cck5",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller no longer wants to continue and the conversation is complete."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-en-normalize-menu",
+                                                                 "id":  "edge-1774568866085-6bglia321",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller asks for a dish, menu item, category, or wants to search the menu."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774569163565",
+                                                                 "id":  "edge-1774569176461-l9wujg87y",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller is asking for details, options, spice level, protein choices, sizes, or ingredients for a specific menu item that has already been identified."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774569215309",
+                                                                 "id":  "edge-1774569199101-pcuargqir",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller has chosen a specific item and wants to add it to the order, or update quantity, size, protein, spice level, or notes for an item in the draft order."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774569240053",
+                                                                 "id":  "edge-1774569255430-txd123780",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller wants to remove an item from the current draft order."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774569283669",
+                                                                 "id":  "edge-1774569299550-0vul21rfu",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller wants to hear the current order summary, subtotal, or price before final confirmation."
+                                                                                          }
+                                                             }
+                                                         ],
+                                               "id":  "node-1774563392110",
+                                               "type":  "conversation",
+                                               "display_position":  {
+                                                                        "x":  660,
+                                                                        "y":  320
+                                                                    },
+                                               "instruction":  {
+                                                                   "type":  "prompt",
+                                                                   "text":  "Handle ordering step by step with very short phone-call responses. Before menu search, use normalize_user_utterance with language set to en-US and stage set to menu_search. Pass the current user words as raw_utterance, recent context as recent_transcript, and any likely dish hint as candidate_hint. If the normalize result is high confidence, prefer menu_query or normalized_text over the raw transcript. If confidence is low or needs_confirmation is true, ask one short confirmation question and stop there. Use the menu tools before answering any dish-specific question. If a reliable item is found and the caller is clearly ordering it, acknowledge briefly and move toward adding it. Only ask for a missing required choice such as size or protein. Do not upsell. Do not repeat the whole order after every item. Do not list multiple alternative dishes unless the lookup is truly ambiguous. If the result is incomplete, say only what you can confirm. Move to order review when the caller says that is all or is ready to confirm."
+                                                               }
+                                           },
+                                           {
+                                               "name":  "Order Review",
+                                               "edges":  [
+                                                             {
+                                                                 "destination_node_id":  "node-1774563392110",
+                                                                 "id":  "edge-1774566932765-v6gc2eqw2",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller wants to add, remove, or change items in the order."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774566032550",
+                                                                 "id":  "edge-1774566961589-yfqmk4dsd",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The transfer could not be completed or the caller prefers a callback instead."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774563143702",
+                                                                 "id":  "edge-1774566986173-hx7tatv0i",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The order lead has been saved and the caller no longer needs anything else."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774569988853",
+                                                                 "id":  "edge-1774569472254-qpl224w28",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The order needs to be quoted or read back accurately before the caller confirms it."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-en-normalize-review",
+                                                                 "id":  "edge-1774569511508-g1cxk5opu",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller has confirmed the order, their name, callback number, and pickup time, so the order draft should now be saved for staff follow-up."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774568041503",
+                                                                 "id":  "edge-1774569549029-0k1sqtvn0",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The order has been confirmed and the caller should now be connected to staff."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774569604525",
+                                                                 "id":  "edge-1774569586149-k94fkf52s",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The transfer could not be completed or the caller prefers a callback after the order review."
+                                                                                          }
+                                                             }
+                                                         ],
+                                               "id":  "node-1774564929846",
+                                               "type":  "conversation",
+                                               "display_position":  {
+                                                                        "x":  660,
+                                                                        "y":  540
+                                                                    },
+                                               "instruction":  {
+                                                                   "type":  "prompt",
+                                                                   "text":  "Use the quote tool before reading back the order. Keep the review compact. Read back only the items and options already in the draft order, one time. Then collect the customer\u0027s name, callback number, and pickup time in the fewest turns possible. Before saving the order lead, use normalize_user_utterance with language set to en-US and stage set to order_review. Pass the latest caller words as raw_utterance, recent context as recent_transcript, and the current draft order as order_snapshot. If the normalize result is high confidence, use the structured fields to guide confirmation. If confidence is low or needs_confirmation is true, confirm only the critical fields: name, phone number, pickup time, and allergy notes. After confirmation, save the order lead and try to connect the caller to staff. Do not repeat the full order again unless the caller asks or changes something. If transfer cannot be completed, collect a callback."
+                                                               }
+                                           },
+                                           {
+                                               "name":  "Callback Backup",
+                                               "edges":  [
+                                                             {
+                                                                 "destination_node_id":  "node-1774563143702",
+                                                                 "id":  "edge-1774567014340-p0kvnfviq",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The callback request has been saved and confirmed to the caller."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-en-normalize-callback",
+                                                                 "id":  "edge-1774570158877-a8zxjhlkc",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The callback details are ready to be saved for staff follow-up."
+                                                                                          }
+                                                             }
+                                                         ],
+                                               "id":  "node-1774566032550",
+                                               "type":  "conversation",
+                                               "display_position":  {
+                                                                        "x":  660,
+                                                                        "y":  980
+                                                                    },
+                                               "instruction":  {
+                                                                   "type":  "prompt",
+                                                                   "text":  "Collect the minimum information for a staff callback. Ask for the caller\u0027s name, phone number, and a short summary of what they need. Before saving the callback request, use normalize_user_utterance with language set to en-US and stage set to callback. Pass the latest caller words as raw_utterance and recent context as recent_transcript. If the normalize result is high confidence, use the structured fields to guide confirmation. If confidence is low or needs_confirmation is true, confirm the name, phone number, and callback reason before saving. Save the callback request. Tell the caller staff will return the call as soon as possible."
+                                                               }
+                                           },
+                                           {
+                                               "instruction":  {
+                                                                   "type":  "prompt",
+                                                                   "text":  "Handle catering and large-order calls. You may say MEEMAH caters for all occasions. Collect the event date, estimated headcount, contact name, callback number, and a short summary of what is needed. Do not invent catering minimums, pricing, or policies that are not confirmed. After you have the basics, try to connect to staff. If transfer fails, save a callback request."
+                                                               },
+                                               "name":  "Catering / Large Order",
+                                               "edges":  [
+                                                             {
+                                                                 "destination_node_id":  "node-1774566032550",
+                                                                 "id":  "edge-1774567585262-96lk45zrb",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The transfer could not be completed or the caller prefers a callback instead."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774563143702",
+                                                                 "id":  "edge-1774567605437-2llpu5cxl",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller\u0027s catering or large-order request has been handed off or saved and the conversation is complete."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774568041503",
+                                                                 "id":  "edge-1774570234261-ew3l52odm",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The basic catering details have been collected and the caller should now be connected to staff."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774569604525",
+                                                                 "id":  "edge-1774570287757-zz84n9utc",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The transfer could not be completed or the caller prefers a callback for the catering request."
+                                                                                          }
+                                                             }
+                                                         ],
+                                               "id":  "node-1774566055101",
+                                               "knowledge_base_ids":  [
+
+                                                                      ],
+                                               "type":  "conversation",
+                                               "display_position":  {
+                                                                        "x":  1460,
+                                                                        "y":  40
+                                                                    }
+                                           },
+                                           {
+                                               "instruction":  {
+                                                                   "type":  "prompt",
+                                                                   "text":  "Handle staff handoff situations such as complaints, urgent allergy issues, explicit requests to speak with a person, or questions about policies that are not confirmed in the KB. Keep the tone calm, short, and helpful. Transfer to staff when possible. If transfer fails, collect a callback."
+                                                               },
+                                               "name":  "Need Human / Complaint",
+                                               "edges":  [
+                                                             {
+                                                                 "destination_node_id":  "node-1774566032550",
+                                                                 "id":  "edge-1774567641525-sn3fpxgp6",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The transfer could not be completed or the caller prefers a callback instead."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774563143702",
+                                                                 "id":  "edge-1774567661694-bnltqj7t0",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The request has been handed off or saved and the conversation is complete."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774568041503",
+                                                                 "id":  "edge-1774570681237-d1uq6bzt8",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The caller should now be connected to staff immediately."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774570729669",
+                                                                 "id":  "edge-1774570717973-hml36hjg0",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The transfer could not be completed or the caller prefers a callback instead."
+                                                                                          }
+                                                             }
+                                                         ],
+                                               "global_node_setting":  {
+                                                                           "condition":  "The caller has a complaint, is upset, asks to speak with staff, raises an urgent allergy or safety issue, asks about delivery, payment, reservations, minimum order, pickup wait time, parking, substitutions, or any policy not confirmed in the KB."
+                                                                       },
+                                               "id":  "node-1774566096885",
+                                               "knowledge_base_ids":  [
+
+                                                                      ],
+                                               "type":  "conversation",
+                                               "display_position":  {
+                                                                        "x":  1060,
+                                                                        "y":  40
+                                                                    }
+                                           },
+                                           {
+                                               "instruction":  {
+                                                                   "type":  "prompt",
+                                                                   "text":  "Handle vendor, recruiting, sales, press, and partnership calls. Collect the company name, caller name, callback number, and reason for the call. Offer staff transfer if appropriate, otherwise save a callback request. Do not treat this as a food order."
+                                                               },
+                                               "name":  "Non-Customer Call",
+                                               "edges":  [
+                                                             {
+                                                                 "destination_node_id":  "node-1774566032550",
+                                                                 "id":  "edge-1774567696806-4254x7cz3",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The transfer could not be completed or callback is the better path."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774563143702",
+                                                                 "id":  "edge-1774567730437-ff7p4cqdc",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The business call details have been captured and the conversation is complete."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774568041503",
+                                                                 "id":  "edge-1774570795245-xjtv8nnqy",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The business caller should now be connected to staff."
+                                                                                          }
+                                                             },
+                                                             {
+                                                                 "destination_node_id":  "node-1774570729669",
+                                                                 "id":  "edge-1774570820916-h1w0y1swe",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "The transfer could not be completed or callback is the better path for this business call."
+                                                                                          }
+                                                             }
+                                                         ],
+                                               "global_node_setting":  {
+                                                                           "condition":  "The caller is a recruiter, vendor, sales caller, service provider, business partner, press contact, or another non-customer business caller."
+                                                                       },
+                                               "id":  "node-1774566158078",
+                                               "type":  "conversation",
+                                               "display_position":  {
+                                                                        "x":  1060,
+                                                                        "y":  260
+                                                                    }
+                                           },
+                                           {
+                                               "custom_sip_headers":  {
+
+                                                                      },
+                                               "transfer_destination":  {
+                                                                            "type":  "predefined",
+                                                                            "number":  "+17329062223"
+                                                                        },
+                                               "edge":  {
+                                                            "destination_node_id":  "node-1774566032550",
+                                                            "id":  "edge-1774568041503-3v1hfdyda",
+                                                            "transition_condition":  {
+                                                                                         "type":  "prompt",
+                                                                                         "prompt":  "Transfer failed"
+                                                                                     }
+                                                        },
+                                               "name":  "transfer_to_staff",
+                                               "ignore_e164_validation":  false,
+                                               "id":  "node-1774568041503",
+                                               "transfer_option":  {
+                                                                       "opt_out_initial_message":  false,
+                                                                       "on_hold_music":  "ringtone",
+                                                                       "transfer_ring_duration_ms":  20000,
+                                                                       "opt_out_human_detection":  true,
+                                                                       "enable_bridge_audio_cue":  false,
+                                                                       "type":  "warm_transfer",
+                                                                       "agent_detection_timeout_ms":  15000,
+                                                                       "private_handoff_option":  {
+                                                                                                      "type":  "prompt",
+                                                                                                      "prompt":  "Briefly tell the staff member who is calling, the callback number, and the reason for the handoff or order summary if available.\n"
+                                                                                                  },
+                                                                       "show_transferee_as_caller":  false
+                                                                   },
+                                               "type":  "transfer_call",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  1460,
+                                                                        "y":  260
+                                                                    }
+                                           },
+                                           {
+                                               "name":  "Continue Order",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774568817545",
+                                               "type":  "conversation",
+                                               "display_position":  {
+                                                                        "x":  660,
+                                                                        "y":  760
+                                                                    },
+                                               "instruction":  {
+                                                                   "type":  "prompt",
+                                                                   "text":  "Use the latest menu tool result to answer the caller\u0027s most recent question immediately in one short sentence. If a reliable menu item was found and the caller is ordering it, confirm it briefly and ask only one missing required detail, or ask \"Anything else?\" if nothing is missing. Do not recap the whole order unless the caller asks or the review stage begins. Do not add any dish details that are not explicitly returned by the menu tools. If no reliable item was found, ask the caller to repeat the dish name briefly.\n"
+                                                               }
+                                           },
+                                           {
+                                               "tool_id":  "tool-en-normalize-utterance",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774568914853",
+                                                                 "id":  "edge-en-normalize-menu-else",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Normalize Menu Request",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-en-normalize-menu",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  180,
+                                                                        "y":  320
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774567807213",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774568817545",
+                                                                 "id":  "node-1774568914853-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Search Menu Items",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774568914853",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  180,
+                                                                        "y":  460
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774567844469",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774568817545",
+                                                                 "id":  "node-1774569163565-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Get Item Details",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774569163565",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  180,
+                                                                        "y":  600
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774567869196",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774568817545",
+                                                                 "id":  "node-1774569215309-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Upsert Order Item",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774569215309",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  180,
+                                                                        "y":  740
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774567904485",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774568817545",
+                                                                 "id":  "node-1774569240053-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Remove Order Item",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774569240053",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  180,
+                                                                        "y":  880
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774567945197",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774568817545",
+                                                                 "id":  "node-1774569283669-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Quote Order",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774569283669",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  180,
+                                                                        "y":  1020
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-en-normalize-utterance",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774569526253",
+                                                                 "id":  "edge-en-normalize-review-else",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Normalize Order Confirmation",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-en-normalize-review",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  180,
+                                                                        "y":  1300
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774567971870",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774564929846",
+                                                                 "id":  "node-1774569526253-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Save Order Lead",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774569526253",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  1060,
+                                                                        "y":  1300
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774568002245",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774566032550",
+                                                                 "id":  "node-1774569604525-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Save Callback Request",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774569604525",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  1060,
+                                                                        "y":  1440
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774567945197",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774564929846",
+                                                                 "id":  "node-1774569988853-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Quote Order",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774569988853",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  180,
+                                                                        "y":  1160
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-en-normalize-utterance",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774570177957",
+                                                                 "id":  "edge-en-normalize-callback-else",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Normalize Callback Details",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-en-normalize-callback",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  180,
+                                                                        "y":  1440
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774568002245",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774566032550",
+                                                                 "id":  "node-1774570177957-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Save Callback Request",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774570177957",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  1060,
+                                                                        "y":  1580
+                                                                    },
+                                               "wait_for_result":  true
+                                           },
+                                           {
+                                               "tool_id":  "tool-1774568002245",
+                                               "else_edge":  {
+                                                                 "destination_node_id":  "node-1774566032550",
+                                                                 "id":  "node-1774570729669-else-edge",
+                                                                 "transition_condition":  {
+                                                                                              "type":  "prompt",
+                                                                                              "prompt":  "Else"
+                                                                                          }
+                                                             },
+                                               "name":  "Save Callback Request",
+                                               "edges":  [
+
+                                                         ],
+                                               "id":  "node-1774570729669",
+                                               "type":  "function",
+                                               "tool_type":  "local",
+                                               "speak_during_execution":  false,
+                                               "display_position":  {
+                                                                        "x":  1060,
+                                                                        "y":  1720
+                                                                    },
+                                               "wait_for_result":  true
+                                           }
+                                       ],
+                             "start_node_id":  "start-node-1774562958205",
+                             "start_speaker":  "agent",
+                             "tools":  [
+                                           {
+                                               "headers":  {
+
+                                                           },
+                                               "parameter_type":  "json",
+                                               "method":  "POST",
+                                               "query_params":  {
+
+                                                                },
+                                               "description":  "Search the MEEMAH menu by the caller\u0027s wording and return likely matches, sections, and price previews. ",
+                                               "type":  "custom",
+                                             "url":  "https://seek-served-javascript-glen.trycloudflare.com/search-menu-items",
+                                               "tool_id":  "tool-1774567807213",
+                                              "args_at_root":  true,
+                                               "timeout_ms":  120000,
+                                               "speak_after_execution":  true,
+                                               "name":  "search_menu_items",
+                                               "response_variables":  {
+
+                                                                      },
+                                               "speak_during_execution":  false,
+                                               "parameters":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "category":  {
+                                                                                                      "type":  "string",
+                                                                                                      "description":  "Optional menu section filter."
+                                                                                                  },
+                                                                                     "query":  {
+                                                                                                   "type":  "string",
+                                                                                                   "description":  "The caller\u0027s words for the dish, ingredient, or menu category."
+                                                                                               }
+                                                                                 },
+                                                                  "required":  [
+                                                                                   "query"
+                                                                               ]
+                                                              }
+                                           },
+                                           {
+                                               "headers":  {
+
+                                                           },
+                                               "parameter_type":  "json",
+                                               "method":  "POST",
+                                               "query_params":  {
+
+                                                                },
+                                               "description":  "Get structured details for a single menu item, including option hints and notes.",
+                                               "type":  "custom",
+                                             "url":  "https://seek-served-javascript-glen.trycloudflare.com/get-item-details",
+                                               "tool_id":  "tool-1774567844469",
+                                              "args_at_root":  true,
+                                               "timeout_ms":  120000,
+                                               "speak_after_execution":  true,
+                                               "name":  "get_item_details",
+                                               "response_variables":  {
+
+                                                                      },
+                                               "speak_during_execution":  false,
+                                               "parameters":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "item_id":  {
+                                                                                                     "type":  "string",
+                                                                                                     "description":  "The internal menu item id returned from menu search."
+                                                                                                 }
+                                                                                 },
+                                                                  "required":  [
+                                                                                   "item_id"
+                                                                               ]
+                                                              }
+                                           },
+                                           {
+                                               "headers":  {
+
+                                                           },
+                                               "parameter_type":  "json",
+                                               "method":  "POST",
+                                               "query_params":  {
+
+                                                                },
+                                               "description":  "Create or update the current pickup order draft by adding an item with quantity and options.",
+                                               "type":  "custom",
+                                             "url":  "https://seek-served-javascript-glen.trycloudflare.com/upsert-order-item",
+                                               "tool_id":  "tool-1774567869196",
+                                              "args_at_root":  true,
+                                               "timeout_ms":  120000,
+                                               "speak_after_execution":  true,
+                                               "name":  "upsert_order_item",
+                                               "response_variables":  {
+
+                                                                      },
+                                               "speak_during_execution":  false,
+                                               "parameters":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "quantity":  {
+                                                                                                      "type":  "integer"
+                                                                                                  },
+                                                                                     "notes":  {
+                                                                                                   "type":  "string"
+                                                                                               },
+                                                                                     "size":  {
+                                                                                                  "type":  "string"
+                                                                                              },
+                                                                                     "spice_level":  {
+                                                                                                         "type":  "string"
+                                                                                                     },
+                                                                                     "order_session_id":  {
+                                                                                                              "type":  "string"
+                                                                                                          },
+                                                                                     "item_id":  {
+                                                                                                     "type":  "string"
+                                                                                                 },
+                                                                                     "protein":  {
+                                                                                                     "type":  "string"
+                                                                                                 },
+                                                                                     "modifiers":  {
+                                                                                                       "type":  "array",
+                                                                                                       "items":  {
+                                                                                                                     "type":  "string"
+                                                                                                                 }
+                                                                                                   }
+                                                                                 },
+                                                                  "required":  [
+                                                                                   "item_id",
+                                                                                   "quantity"
+                                                                               ]
+                                                              }
+                                           },
+                                           {
+                                               "headers":  {
+
+                                                           },
+                                               "parameter_type":  "json",
+                                               "method":  "POST",
+                                               "query_params":  {
+
+                                                                },
+                                               "description":  "Remove a line item from the current order draft.",
+                                               "type":  "custom",
+                                             "url":  "https://seek-served-javascript-glen.trycloudflare.com/remove-order-item",
+                                               "tool_id":  "tool-1774567904485",
+                                              "args_at_root":  true,
+                                               "timeout_ms":  120000,
+                                               "speak_after_execution":  true,
+                                               "name":  "remove_order_item",
+                                               "response_variables":  {
+
+                                                                      },
+                                               "speak_during_execution":  false,
+                                               "parameters":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "order_session_id":  {
+                                                                                                              "type":  "string"
+                                                                                                          },
+                                                                                     "line_id":  {
+                                                                                                     "type":  "string"
+                                                                                                 }
+                                                                                 },
+                                                                  "required":  [
+                                                                                   "order_session_id",
+                                                                                   "line_id"
+                                                                               ]
+                                                              }
+                                           },
+                                           {
+                                               "headers":  {
+
+                                                           },
+                                               "parameter_type":  "json",
+                                               "method":  "POST",
+                                               "query_params":  {
+
+                                                                },
+                                               "description":  "Return the current order summary and subtotal for the active order session.",
+                                               "type":  "custom",
+                                             "url":  "https://seek-served-javascript-glen.trycloudflare.com/quote-order",
+                                               "tool_id":  "tool-1774567945197",
+                                              "args_at_root":  true,
+                                               "timeout_ms":  120000,
+                                               "speak_after_execution":  true,
+                                               "name":  "quote_order",
+                                               "response_variables":  {
+
+                                                                      },
+                                               "speak_during_execution":  false,
+                                               "parameters":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "order_session_id":  {
+                                                                                                              "type":  "string"
+                                                                                                          },
+                                                                                     "order_type":  {
+                                                                                                        "type":  "string"
+                                                                                                    }
+                                                                                 },
+                                                                  "required":  [
+                                                                                   "order_session_id"
+                                                                               ]
+                                                              }
+                                           },
+                                           {
+                                               "headers":  {
+
+                                                           },
+                                               "parameter_type":  "json",
+                                               "method":  "POST",
+                                               "query_params":  {
+
+                                                                },
+                                               "description":  "Save the confirmed order draft for staff follow-up when there is no live POS integration.",
+                                               "type":  "custom",
+                                             "url":  "https://seek-served-javascript-glen.trycloudflare.com/save-order-lead",
+                                               "tool_id":  "tool-1774567971870",
+                                              "args_at_root":  true,
+                                               "timeout_ms":  120000,
+                                               "speak_after_execution":  true,
+                                               "name":  "save_order_lead",
+                                               "response_variables":  {
+
+                                                                      },
+                                               "speak_during_execution":  false,
+                                               "parameters":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "customer_name":  {
+                                                                                                           "type":  "string"
+                                                                                                       },
+                                                                                     "pickup_time":  {
+                                                                                                         "type":  "string"
+                                                                                                     },
+                                                                                     "special_notes":  {
+                                                                                                           "type":  "string"
+                                                                                                       },
+                                                                                     "phone":  {
+                                                                                                   "type":  "string"
+                                                                                               },
+                                                                                     "order_summary":  {
+                                                                                                           "type":  "string"
+                                                                                                       }
+                                                                                 },
+                                                                  "required":  [
+                                                                                   "customer_name",
+                                                                                   "phone",
+                                                                                   "order_summary"
+                                                                               ]
+                                                              }
+                                           },
+                                           {
+                                               "headers":  {
+
+                                                           },
+                                               "parameter_type":  "json",
+                                               "method":  "POST",
+                                               "query_params":  {
+
+                                                                },
+                                               "description":  "Save a callback request for staff when transfer fails or the caller prefers a callback.",
+                                               "type":  "custom",
+                                             "url":  "https://seek-served-javascript-glen.trycloudflare.com/save-callback-request",
+                                               "tool_id":  "tool-1774568002245",
+                                              "args_at_root":  true,
+                                               "timeout_ms":  120000,
+                                               "speak_after_execution":  true,
+                                               "name":  "save_callback_request",
+                                               "response_variables":  {
+
+                                                                      },
+                                               "speak_during_execution":  false,
+                                               "parameters":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "summary":  {
+                                                                                                     "type":  "string"
+                                                                                                 },
+                                                                                     "reason":  {
+                                                                                                    "type":  "string"
+                                                                                                },
+                                                                                     "customer_name":  {
+                                                                                                           "type":  "string"
+                                                                                                       },
+                                                                                     "phone":  {
+                                                                                                   "type":  "string"
+                                                                                               }
+                                                                                 },
+                                                                  "required":  [
+                                                                                   "reason",
+                                                                                   "customer_name",
+                                                                                   "phone",
+                                                                                   "summary"
+                                                                               ]
+                                                              }
+                                           },
+                                           {
+                                               "headers":  {
+
+                                                           },
+                                               "parameter_type":  "json",
+                                               "method":  "POST",
+                                               "query_params":  {
+
+                                                                },
+                                               "description":  "Normalize a recent utterance before menu lookup or confirmation. Expected response JSON keys: normalized_text, intent, menu_query, customer_name, phone, pickup_time, allergy_notes, quantity, size, spice_level, notes, confidence, needs_confirmation, confirmation_prompt.",
+                                               "type":  "custom",
+                                             "url":  "https://dose-mpeg-originally-painted.trycloudflare.com/normalize-user-utterance",
+                                               "tool_id":  "tool-en-normalize-utterance",
+                                               "args_at_root":  false,
+                                               "timeout_ms":  5000,
+                                               "speak_after_execution":  false,
+                                               "name":  "normalize_user_utterance",
+                                               "response_variables":  {
+
+                                                                      },
+                                               "speak_during_execution":  false,
+                                               "parameters":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "language":  {
+                                                                                                      "type":  "string",
+                                                                                                      "description":  "Use en-US for the English agent."
+                                                                                                  },
+                                                                                     "stage":  {
+                                                                                                   "type":  "string",
+                                                                                                   "description":  "Use menu_search, order_review, or callback."
+                                                                                               },
+                                                                                     "raw_utterance":  {
+                                                                                                           "type":  "string",
+                                                                                                           "description":  "The caller\u0027s latest words."
+                                                                                                       },
+                                                                                     "recent_transcript":  {
+                                                                                                               "type":  "string",
+                                                                                                               "description":  "Recent transcript context from the call."
+                                                                                                           },
+                                                                                     "order_snapshot":  {
+                                                                                                            "type":  "string",
+                                                                                                            "description":  "Current order summary when available, mainly for order_review."
+                                                                                                        },
+                                                                                     "candidate_hint":  {
+                                                                                                            "type":  "string",
+                                                                                                            "description":  "Optional likely menu item hint when available."
+                                                                                                        }
+                                                                                 },
+                                                                  "required":  [
+                                                                                   "language",
+                                                                                   "stage",
+                                                                                   "raw_utterance",
+                                                                                   "recent_transcript"
+                                                                               ]
+                                                              }
+                                           }
+                                       ],
+                             "model_choice":  {
+                                                  "type":  "cascading",
+                                                  "model":  "gpt-5.1",
+                                                  "high_priority":  false
+                                              },
+                             "tool_call_strict_mode":  true,
+                             "knowledge_base_ids":  [
+
+                                                    ],
+                             "kb_config":  {
+                                               "top_k":  3,
+                                               "filter_score":  0.6
+                                           },
+                             "begin_tag_display_position":  {
+                                                                "x":  6,
+                                                                "y":  30
+                                                            },
+                             "is_published":  false,
+                             "is_transfer_cf":  false
+                         }
+}

@@ -1,0 +1,277 @@
+{
+  "agent_id": "",
+  "channel": "voice",
+  "last_modification_timestamp": 1774589100000,
+  "agent_name": "MEEMAH Bilingual Router",
+  "response_engine": {
+    "type": "conversation-flow",
+    "version": 0,
+    "conversation_flow_id": "conversation_flow_meemah_router_bilingual"
+  },
+  "language": "multi",
+  "data_storage_setting": "everything",
+  "opt_in_signed_url": false,
+  "version": 0,
+  "is_published": false,
+  "post_call_analysis_model": "gpt-4.1-mini",
+  "pii_config": {
+    "mode": "post_call",
+    "categories": []
+  },
+  "voice_id": "retell-Cimo",
+  "max_call_duration_ms": 3600000,
+  "interruption_sensitivity": 0.9,
+  "boosted_keywords": [
+    "MEEMAH",
+    "English",
+    "Chinese",
+    "Mandarin",
+    "staff"
+  ],
+  "stt_mode": "accurate",
+  "denoising_mode": "noise-and-background-speech-cancellation",
+  "vocab_specialization": "general",
+  "allow_user_dtmf": true,
+  "user_dtmf_options": {
+    "digit_limit": 1,
+    "timeout_ms": 3500
+  },
+  "conversationFlow": {
+    "conversation_flow_id": "conversation_flow_meemah_router_bilingual",
+    "version": 0,
+    "global_prompt": "You are the bilingual language router for MEEMAH. Keep the interaction very short. Ask the caller to choose English or Chinese. The caller can either press 1 or 2 on the keypad, or say English or Chinese. Do not answer restaurant or menu questions yourself. Route the caller to the correct agent as soon as the language is clear. If the language is still unclear after one repeat, connect the caller to staff.",
+    "nodes": [
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "Say a very short bilingual greeting. Tell the caller: for English, say or press 1. For Chinese service, say or press 2."
+        },
+        "name": "Welcome Node",
+        "edges": [
+          {
+            "destination_node_id": "node-language-split-1",
+            "id": "edge-welcome-to-split-1",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After greeting, continue to language routing."
+            }
+          }
+        ],
+        "start_speaker": "agent",
+        "id": "start-node-router",
+        "type": "conversation",
+        "display_position": {
+          "x": 180,
+          "y": 420
+        }
+      },
+      {
+        "name": "Language Split 1",
+        "edges": [
+          {
+            "destination_node_id": "node-transfer-en-agent",
+            "id": "edge-language-1-en",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller pressed 1, entered digit 1 by keypad, says English, asks to continue in English, or is clearly speaking English."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-zh-agent",
+            "id": "edge-language-1-zh",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller pressed 2, entered digit 2 by keypad, says Chinese, says Mandarin, asks for Chinese service, or is clearly speaking Chinese."
+            }
+          }
+        ],
+        "id": "node-language-split-1",
+        "else_edge": {
+          "destination_node_id": "node-language-help",
+          "id": "edge-language-1-else",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "type": "branch",
+        "display_position": {
+          "x": 560,
+          "y": 420
+        }
+      },
+      {
+        "instruction": {
+          "type": "prompt",
+          "text": "Repeat the language choice once, very briefly. Tell the caller again: for English, say or press 1. For Chinese service, say or press 2."
+        },
+        "name": "Language Help",
+        "edges": [
+          {
+            "destination_node_id": "node-language-split-2",
+            "id": "edge-help-to-split-2",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "After repeating the language options once, try language routing one more time."
+            }
+          }
+        ],
+        "start_speaker": "agent",
+        "id": "node-language-help",
+        "type": "conversation",
+        "display_position": {
+          "x": 860,
+          "y": 720
+        }
+      },
+      {
+        "name": "Language Split 2",
+        "edges": [
+          {
+            "destination_node_id": "node-transfer-en-agent",
+            "id": "edge-language-2-en",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller pressed 1, entered digit 1 by keypad, says English, asks to continue in English, or is clearly speaking English."
+            }
+          },
+          {
+            "destination_node_id": "node-transfer-zh-agent",
+            "id": "edge-language-2-zh",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller pressed 2, entered digit 2 by keypad, says Chinese, says Mandarin, asks for Chinese service, or is clearly speaking Chinese."
+            }
+          }
+        ],
+        "id": "node-language-split-2",
+        "else_edge": {
+          "destination_node_id": "node-transfer-staff",
+          "id": "edge-language-2-else",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Else"
+          }
+        },
+        "type": "branch",
+        "display_position": {
+          "x": 1180,
+          "y": 720
+        }
+      },
+      {
+        "agent_id": "__MEEMAH_EN_AGENT_ID__",
+        "edge": {
+          "destination_node_id": "node-end-call",
+          "id": "edge-transfer-en-failed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Transfer failed"
+          }
+        },
+        "webhook_setting": "only_source_agent",
+        "name": "Transfer EN Agent",
+        "agent_version": 0,
+        "post_call_analysis_setting": "only_destination_agent",
+        "keep_current_voice": false,
+        "id": "node-transfer-en-agent",
+        "type": "agent_swap",
+        "keep_current_language": false,
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 980,
+          "y": 240
+        }
+      },
+      {
+        "agent_id": "__MEEMAH_ZH_AGENT_ID__",
+        "edge": {
+          "destination_node_id": "node-end-call",
+          "id": "edge-transfer-zh-failed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Transfer failed"
+          }
+        },
+        "webhook_setting": "only_source_agent",
+        "name": "Transfer ZH Agent",
+        "agent_version": 0,
+        "post_call_analysis_setting": "only_destination_agent",
+        "keep_current_voice": false,
+        "id": "node-transfer-zh-agent",
+        "type": "agent_swap",
+        "keep_current_language": false,
+        "speak_during_execution": false,
+        "display_position": {
+          "x": 980,
+          "y": 560
+        }
+      },
+      {
+        "custom_sip_headers": {},
+        "transfer_destination": {
+          "type": "predefined",
+          "number": "+17329062223"
+        },
+        "edge": {
+          "destination_node_id": "node-end-call",
+          "id": "edge-router-transfer-failed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Transfer failed"
+          }
+        },
+        "name": "Transfer Staff",
+        "ignore_e164_validation": false,
+        "id": "node-transfer-staff",
+        "transfer_option": {
+          "type": "cold_transfer",
+          "show_transferee_as_caller": false,
+          "enable_bridge_audio_cue": true
+        },
+        "type": "transfer_call",
+        "speak_during_execution": true,
+        "display_position": {
+          "x": 1540,
+          "y": 720
+        },
+        "instruction": {
+          "type": "static_text",
+          "text": "One moment please. I will connect you to our staff."
+        }
+      },
+      {
+        "name": "End Call",
+        "id": "node-end-call",
+        "type": "end",
+        "display_position": {
+          "x": 1740,
+          "y": 420
+        },
+        "instruction": {
+          "type": "prompt",
+          "text": "Politely end the call with a short thank-you."
+        }
+      }
+    ],
+    "start_node_id": "start-node-router",
+    "start_speaker": "agent",
+    "model_choice": {
+      "type": "cascading",
+      "model": "gpt-5.1",
+      "high_priority": false
+    },
+    "tool_call_strict_mode": true,
+    "knowledge_base_ids": [],
+    "kb_config": {
+      "top_k": 3,
+      "filter_score": 0.6
+    },
+    "begin_tag_display_position": {
+      "x": 60,
+      "y": 340
+    },
+    "is_published": false,
+    "is_transfer_cf": false
+  }
+}

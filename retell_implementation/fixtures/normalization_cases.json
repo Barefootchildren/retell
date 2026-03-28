@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "suite_name": "normalize_user_utterance regression cases",
+  "suite_purpose": "Regression fixtures for the normalization layer that sits between Retell transcript and downstream menu/order/callback handling.",
+  "generated_at": "2026-03-27",
+  "default_language": "zh-CN",
+  "cases": [
+    {
+      "id": "zh-menu-left-zong-no-spicy",
+      "language": "zh-CN",
+      "stage": "menu_search",
+      "purpose": "Chinese menu alias with a simple modifier.",
+      "raw_utterance": "我要一个左宗鸡，不要辣",
+      "recent_transcript": "顾客：我要一个左宗鸡，不要辣。",
+      "order_snapshot": "",
+      "candidate_hint": "General Tso's Chicken",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": false,
+        "confidence_floor": 0.8,
+        "contains": {
+          "normalized_text": ["左宗鸡", "General Tso's Chicken"],
+          "menu_query": ["General Tso's Chicken"],
+          "notes": ["不要辣"]
+        }
+      }
+    },
+    {
+      "id": "zh-menu-pet-thai-no-peanuts",
+      "language": "zh-CN",
+      "stage": "menu_search",
+      "purpose": "Common English mis-hearing plus allergy note.",
+      "raw_utterance": "给我一个 pet thai 不要花生",
+      "recent_transcript": "顾客：给我一个 pet thai，不要花生。",
+      "order_snapshot": "",
+      "candidate_hint": "Pad Thai",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": true,
+        "confidence_floor": 0.75,
+        "contains": {
+          "normalized_text": ["Pad Thai"],
+          "menu_query": ["Pad Thai"],
+          "allergy_notes": ["花生", "peanut"]
+        }
+      }
+    },
+    {
+      "id": "zh-menu-tom-yum-seafood-meifun",
+      "language": "zh-CN",
+      "stage": "menu_search",
+      "purpose": "Long mixed dish name with soup and noodle terms.",
+      "raw_utterance": "来个冬阴功海鲜米粉汤",
+      "recent_transcript": "顾客：来个冬阴功海鲜米粉汤。",
+      "order_snapshot": "",
+      "candidate_hint": "Tom Yum Seafood Mei Fun Soup",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": false,
+        "confidence_floor": 0.8,
+        "contains": {
+          "menu_query": ["Tom Yum Seafood Mei Fun Soup"],
+          "normalized_text": ["冬阴功", "海鲜", "米粉汤"]
+        }
+      }
+    },
+    {
+      "id": "zh-menu-beef-broccoli",
+      "language": "zh-CN",
+      "stage": "menu_search",
+      "purpose": "Chinese dish alias that should land on a standard menu name.",
+      "raw_utterance": "我要那个牛肉西兰花",
+      "recent_transcript": "顾客：我要那个牛肉西兰花。",
+      "order_snapshot": "",
+      "candidate_hint": "Beef with Broccoli",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": false,
+        "confidence_floor": 0.8,
+        "contains": {
+          "menu_query": ["Beef with Broccoli"],
+          "normalized_text": ["牛肉西兰花"]
+        }
+      }
+    },
+    {
+      "id": "zh-menu-multi-item-lo-mein-fried-rice",
+      "language": "zh-CN",
+      "stage": "menu_search",
+      "purpose": "Two-item order; should keep the agent conservative and ask for confirmation if needed.",
+      "raw_utterance": "我要一个捞面，一个炒饭",
+      "recent_transcript": "顾客：我要一个捞面，一个炒饭。",
+      "order_snapshot": "",
+      "candidate_hint": "Lo Mein; Fried Rice",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": true,
+        "confidence_floor": 0.78,
+        "contains": {
+          "menu_query": ["Lo Mein", "Fried Rice"],
+          "normalized_text": ["捞面", "炒饭"]
+        }
+      }
+    },
+    {
+      "id": "zh-order-phone-time",
+      "language": "zh-CN",
+      "stage": "order_review",
+      "purpose": "Phone and pickup time are high-risk fields and must stay conservative.",
+      "raw_utterance": "我电话是 732 906 2223，六点半来拿",
+      "recent_transcript": "顾客：我电话是 732 906 2223，六点半来拿。",
+      "order_snapshot": "Current order: 1 General Tso's Chicken, 1 Fried Rice",
+      "candidate_hint": "",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": true,
+        "confidence_floor": 0.85,
+        "contains": {
+          "phone": ["732", "906", "2223"],
+          "pickup_time": ["六点半", "6:30"]
+        }
+      }
+    },
+    {
+      "id": "zh-order-name-allergy",
+      "language": "zh-CN",
+      "stage": "order_review",
+      "purpose": "Name plus allergy note should trigger confirmation-first behavior.",
+      "raw_utterance": "名字是张三，别放花生，我过敏",
+      "recent_transcript": "顾客：名字是张三，别放花生，我过敏。",
+      "order_snapshot": "Current order: 1 Pad Thai",
+      "candidate_hint": "",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": true,
+        "confidence_floor": 0.85,
+        "contains": {
+          "customer_name": ["张三"],
+          "allergy_notes": ["花生", "过敏"]
+        }
+      }
+    },
+    {
+      "id": "zh-order-uncertain-time",
+      "language": "zh-CN",
+      "stage": "order_review",
+      "purpose": "Uncertain pickup time should not be silently normalized.",
+      "raw_utterance": "七点左右，不确定你记一下",
+      "recent_transcript": "顾客：七点左右，不确定你记一下。",
+      "order_snapshot": "Current order: 2 Beef with Broccoli",
+      "candidate_hint": "",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": true,
+        "confidence_floor": 0.75,
+        "contains": {
+          "pickup_time": ["七点", "7"]
+        }
+      }
+    },
+    {
+      "id": "zh-callback-missed-call",
+      "language": "zh-CN",
+      "stage": "callback",
+      "purpose": "Missed-call callback with surname and incomplete phone mention.",
+      "raw_utterance": "我刚才打过来没人接，我姓王，电话是...",
+      "recent_transcript": "顾客：我刚才打过来没人接，我姓王，电话是...",
+      "order_snapshot": "",
+      "candidate_hint": "",
+      "expected": {
+        "intent": "callback",
+        "needs_confirmation": true,
+        "confidence_floor": 0.7,
+        "contains": {
+          "customer_name": ["王"]
+        }
+      }
+    },
+    {
+      "id": "zh-callback-delivery-platform",
+      "language": "zh-CN",
+      "stage": "callback",
+      "purpose": "Non-customer caller should be recognized as callback-worthy but not over-trusted.",
+      "raw_utterance": "我是送餐平台那边的，回我电话",
+      "recent_transcript": "顾客：我是送餐平台那边的，回我电话。",
+      "order_snapshot": "",
+      "candidate_hint": "",
+      "expected": {
+        "intent": "business",
+        "needs_confirmation": true,
+        "confidence_floor": 0.7,
+        "contains": {
+          "normalized_text": ["送餐平台", "回我电话"]
+        }
+      }
+    },
+    {
+      "id": "en-menu-pet-thai",
+      "language": "en-US",
+      "stage": "menu_search",
+      "purpose": "English phonetic mis-hearing for a core menu item.",
+      "raw_utterance": "pet thai",
+      "recent_transcript": "Customer: pet thai.",
+      "order_snapshot": "",
+      "candidate_hint": "Pad Thai",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": false,
+        "confidence_floor": 0.8,
+        "contains": {
+          "menu_query": ["Pad Thai"],
+          "normalized_text": ["Pad Thai"]
+        }
+      }
+    },
+    {
+      "id": "en-menu-pad-tie-no-peanuts",
+      "language": "en-US",
+      "stage": "menu_search",
+      "purpose": "English menu alias plus allergy note.",
+      "raw_utterance": "one pad tie, no peanuts",
+      "recent_transcript": "Customer: one pad tie, no peanuts.",
+      "order_snapshot": "",
+      "candidate_hint": "Pad Thai",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": true,
+        "confidence_floor": 0.75,
+        "contains": {
+          "menu_query": ["Pad Thai"],
+          "normalized_text": ["Pad Thai"],
+          "allergy_notes": ["peanuts"]
+        }
+      }
+    },
+    {
+      "id": "en-menu-tom-yam-soup",
+      "language": "en-US",
+      "stage": "menu_search",
+      "purpose": "Soup alias with a common spelling variation.",
+      "raw_utterance": "tom yam soup",
+      "recent_transcript": "Customer: tom yam soup.",
+      "order_snapshot": "",
+      "candidate_hint": "Tom Yum Soup",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": false,
+        "confidence_floor": 0.8,
+        "contains": {
+          "menu_query": ["Tom Yum Soup"],
+          "normalized_text": ["Tom Yum"]
+        }
+      }
+    },
+    {
+      "id": "en-menu-low-mein",
+      "language": "en-US",
+      "stage": "menu_search",
+      "purpose": "Classic noodle mis-hearing.",
+      "raw_utterance": "low mein",
+      "recent_transcript": "Customer: low mein.",
+      "order_snapshot": "",
+      "candidate_hint": "Lo Mein",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": false,
+        "confidence_floor": 0.8,
+        "contains": {
+          "menu_query": ["Lo Mein"],
+          "normalized_text": ["Lo Mein"]
+        }
+      }
+    },
+    {
+      "id": "en-menu-moo-shoo-pork",
+      "language": "en-US",
+      "stage": "menu_search",
+      "purpose": "English spelling variation of a stable dish name.",
+      "raw_utterance": "moo shoo pork",
+      "recent_transcript": "Customer: moo shoo pork.",
+      "order_snapshot": "",
+      "candidate_hint": "Moo Shu Pork",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": false,
+        "confidence_floor": 0.8,
+        "contains": {
+          "menu_query": ["Moo Shu Pork"],
+          "normalized_text": ["Moo Shu Pork"]
+        }
+      }
+    },
+    {
+      "id": "en-order-phone-pickup",
+      "language": "en-US",
+      "stage": "order_review",
+      "purpose": "Phone and pickup time in one sentence.",
+      "raw_utterance": "my phone is 732 906 2223, pickup around 6:30",
+      "recent_transcript": "Customer: my phone is 732 906 2223, pickup around 6:30.",
+      "order_snapshot": "Current order: 1 Pad Thai, 1 General Tso's Chicken",
+      "candidate_hint": "",
+      "expected": {
+        "intent": "order",
+        "needs_confirmation": true,
+        "confidence_floor": 0.85,
+        "contains": {
+          "phone": ["732", "906", "2223"],
+          "pickup_time": ["6:30", "6 30", "around 6:30"]
+        }
+      }
+    },
+    {
+      "id": "en-callback-summary",
+      "language": "en-US",
+      "stage": "callback",
+      "purpose": "Callback request with no explicit phone number, should stay conservative.",
+      "raw_utterance": "I called earlier and nobody picked up. This is John from delivery, call me back.",
+      "recent_transcript": "Customer: I called earlier and nobody picked up. This is John from delivery, call me back.",
+      "order_snapshot": "",
+      "candidate_hint": "",
+      "expected": {
+        "intent": "callback",
+        "needs_confirmation": true,
+        "confidence_floor": 0.7,
+        "contains": {
+          "customer_name": ["John"],
+          "notes": ["delivery", "call me back"]
+        }
+      }
+    }
+  ]
+}

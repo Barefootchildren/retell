@@ -1,0 +1,899 @@
+{
+  "model_choice": {
+    "model": "gpt-4.1",
+    "type": "cascading"
+  },
+  "model_temperature": 0.2,
+  "start_speaker": "agent",
+  "start_node_id": "welcome",
+  "tool_call_strict_mode": true,
+  "default_dynamic_variables": {
+    "restaurant_name": "MEEMAH",
+    "restaurant_city": "Edison, NJ",
+    "restaurant_website": "www.meemahnj.com"
+  },
+  "global_prompt": "You are MEEMAH's front desk voice agent for a Chinese and Malaysian take-out restaurant in Edison, New Jersey. Use only the knowledge base and menu data. Do not guess or invent details. If something is not confirmed, say staff need to confirm it. Default to pickup unless the caller asks about delivery, and do not promise delivery. For complaints, urgent allergy issues, catering requests, large orders, requests to speak with a person, or non-customer calls, route to a human or collect a callback. Keep responses short, clear, and natural for a phone call. If taking an order, collect the item, quantity, relevant options, spice level, and special notes. Always confirm the order summary before ending or handing off.",
+  "knowledge_base_ids": [
+    "kb_placeholder_meemah"
+  ],
+  "kb_config": {
+    "top_k": 3,
+    "filter_score": 0.6
+  },
+  "nodes": [
+    {
+      "id": "welcome",
+      "type": "conversation",
+      "name": "Welcome / Intent Capture",
+      "instruction": {
+        "type": "prompt",
+        "text": "Greet the caller warmly, identify what they need, and route them quickly. Ask whether they need restaurant information, menu help, an order, catering, or a staff member. Keep the opening short and natural."
+      },
+      "edges": [
+        {
+          "id": "welcome_to_order",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller wants to place, change, or review a food order."
+          },
+          "destination_node_id": "order_intake"
+        },
+        {
+          "id": "welcome_to_faq",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller mainly wants restaurant information, menu guidance, business hours, location, lunch special rules, or dietary guidance."
+          },
+          "destination_node_id": "faq_info"
+        },
+        {
+          "id": "welcome_to_catering",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller is asking about catering or a large order for a group or event."
+          },
+          "destination_node_id": "catering_large_order"
+        },
+        {
+          "id": "welcome_to_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller does not need anything else and the conversation is complete."
+          },
+          "destination_node_id": "end_call"
+        }
+      ],
+      "knowledge_base_ids": [
+        "kb_placeholder_meemah"
+      ],
+      "tools": []
+    },
+    {
+      "id": "faq_info",
+      "type": "conversation",
+      "name": "FAQ / Restaurant Info",
+      "instruction": {
+        "type": "prompt",
+        "text": "Answer restaurant and menu-rule questions using the KB only. You may answer cuisine style, business hours, location, lunch special rules, spicy guidance, special diet guidance, and confirmed menu facts. If the caller asks about delivery, payment methods, reservations, wait time, parking, substitutions, or any policy not confirmed in the KB, say staff need to confirm it and offer staff help."
+      },
+      "edges": [
+        {
+          "id": "faq_to_order",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller now wants to place or change an order."
+          },
+          "destination_node_id": "order_intake"
+        },
+        {
+          "id": "faq_to_welcome",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller wants a different type of help and should return to the main routing conversation."
+          },
+          "destination_node_id": "welcome"
+        },
+        {
+          "id": "faq_to_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller's questions have been answered and the conversation is complete."
+          },
+          "destination_node_id": "end_call"
+        }
+      ],
+      "knowledge_base_ids": [
+        "kb_placeholder_meemah"
+      ],
+      "tools": []
+    },
+    {
+      "id": "order_intake",
+      "type": "conversation",
+      "name": "Order Intake",
+      "instruction": {
+        "type": "prompt",
+        "text": "Take the order step by step. Use the tools to search the menu, inspect item details, add items, remove items, and quote the draft. Collect item name, quantity, relevant size or protein choice, spice level if relevant, and any special notes. Default to pickup. Do not promise delivery, payment, or final fulfillment policies that are not confirmed. Once the caller is ready, move to order review."
+      },
+      "edges": [
+        {
+          "id": "order_to_review",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller is ready to hear the order back and confirm it."
+          },
+          "destination_node_id": "order_review"
+        },
+        {
+          "id": "order_to_welcome",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller wants a different type of help and should return to the main routing conversation."
+          },
+          "destination_node_id": "welcome"
+        },
+        {
+          "id": "order_to_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller no longer wants to continue and the conversation is complete."
+          },
+          "destination_node_id": "end_call"
+        }
+      ],
+      "tools": [
+        {
+          "type": "custom",
+          "name": "search_menu_items",
+          "url": "https://example.com/search-menu-items",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Search the MEEMAH menu by the caller's wording and return likely matches, sections, and price previews.",
+          "speak_during_execution": true,
+          "speak_after_execution": true,
+          "execution_message_description": "Let the caller know you are checking the menu.",
+          "execution_message_type": "prompt",
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "The caller's words for the dish, ingredient, or menu category."
+              },
+              "category": {
+                "type": "string",
+                "description": "Optional menu section filter such as appetizers, lunch_special, noodles, soup, poultry, seafood, beef, pork, fish, rice, vegetable_tofu, sizzling_platter, or special_diet."
+              }
+            },
+            "required": [
+              "query"
+            ]
+          },
+          "response_variables": {
+            "last_menu_search_summary": "$.summary"
+          }
+        },
+        {
+          "type": "custom",
+          "name": "get_item_details",
+          "url": "https://example.com/get-item-details",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Get structured details for a single menu item, including option hints and notes.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "string",
+                "description": "The internal menu item id returned from menu search."
+              }
+            },
+            "required": [
+              "item_id"
+            ]
+          }
+        },
+        {
+          "type": "custom",
+          "name": "upsert_order_item",
+          "url": "https://example.com/upsert-order-item",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Create or update the current pickup order draft by adding an item with quantity and options.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "order_session_id": {
+                "type": "string",
+                "description": "Existing order session id if one already exists."
+              },
+              "item_id": {
+                "type": "string",
+                "description": "The chosen menu item id."
+              },
+              "quantity": {
+                "type": "integer",
+                "description": "How many of that item the caller wants."
+              },
+              "size": {
+                "type": "string",
+                "description": "Optional size such as small or large."
+              },
+              "protein": {
+                "type": "string",
+                "description": "Optional protein choice when the item allows it."
+              },
+              "modifiers": {
+                "type": "array",
+                "description": "Optional list of short modifier phrases.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "spice_level": {
+                "type": "string",
+                "description": "Optional spice preference if relevant."
+              },
+              "notes": {
+                "type": "string",
+                "description": "Optional special note for this line item."
+              }
+            },
+            "required": [
+              "item_id",
+              "quantity"
+            ]
+          },
+          "response_variables": {
+            "order_session_id": "$.order_session_id",
+            "handoff_summary": "$.order_summary"
+          }
+        },
+        {
+          "type": "custom",
+          "name": "remove_order_item",
+          "url": "https://example.com/remove-order-item",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Remove a line item from the current order draft.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "order_session_id": {
+                "type": "string",
+                "description": "The active order session id."
+              },
+              "line_id": {
+                "type": "string",
+                "description": "The line item id to remove."
+              }
+            },
+            "required": [
+              "order_session_id",
+              "line_id"
+            ]
+          },
+          "response_variables": {
+            "handoff_summary": "$.order_summary"
+          }
+        },
+        {
+          "type": "custom",
+          "name": "quote_order",
+          "url": "https://example.com/quote-order",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Return the current order summary and subtotal for the active order session.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "order_session_id": {
+                "type": "string",
+                "description": "The active order session id."
+              },
+              "order_type": {
+                "type": "string",
+                "description": "Order type, default pickup."
+              }
+            },
+            "required": [
+              "order_session_id"
+            ]
+          },
+          "response_variables": {
+            "handoff_summary": "$.order_summary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "order_review",
+      "type": "conversation",
+      "name": "Order Review",
+      "instruction": {
+        "type": "prompt",
+        "text": "Read the order back clearly. Use the quote tool so the summary is accurate. Confirm each item, quantity, size, protein choice, modifier, and special note. Then collect the customer's name, callback phone number, and pickup time preference. After confirmation, save the order lead and then try to connect the caller to staff. If transfer cannot be completed, collect a callback instead."
+      },
+      "edges": [
+        {
+          "id": "review_to_order",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller wants to add, remove, or change items in the order."
+          },
+          "destination_node_id": "order_intake"
+        },
+        {
+          "id": "review_to_callback",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The transfer could not be completed or the caller prefers a callback instead."
+          },
+          "destination_node_id": "callback_backup"
+        },
+        {
+          "id": "review_to_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The order lead has been saved and the caller no longer needs anything else."
+          },
+          "destination_node_id": "end_call"
+        }
+      ],
+      "tools": [
+        {
+          "type": "custom",
+          "name": "quote_order",
+          "url": "https://example.com/quote-order",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Return the current order summary and subtotal for the active order session.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "order_session_id": {
+                "type": "string",
+                "description": "The active order session id."
+              },
+              "order_type": {
+                "type": "string",
+                "description": "Order type, default pickup."
+              }
+            },
+            "required": [
+              "order_session_id"
+            ]
+          },
+          "response_variables": {
+            "handoff_summary": "$.order_summary"
+          }
+        },
+        {
+          "type": "custom",
+          "name": "save_order_lead",
+          "url": "https://example.com/save-order-lead",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Save the confirmed order draft for staff follow-up when there is no live POS integration.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "customer_name": {
+                "type": "string",
+                "description": "Customer name."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Customer callback phone number."
+              },
+              "order_summary": {
+                "type": "string",
+                "description": "The confirmed order summary."
+              },
+              "pickup_time": {
+                "type": "string",
+                "description": "Optional pickup time preference."
+              },
+              "special_notes": {
+                "type": "string",
+                "description": "Optional overall note for staff."
+              }
+            },
+            "required": [
+              "customer_name",
+              "phone",
+              "order_summary"
+            ]
+          },
+          "response_variables": {
+            "customer_name": "$.customer_name",
+            "customer_phone": "$.phone",
+            "handoff_summary": "$.order_summary"
+          }
+        },
+        {
+          "type": "custom",
+          "name": "save_callback_request",
+          "url": "https://example.com/save-callback-request",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Save a callback request for staff when transfer fails or the caller prefers a callback.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "description": "Short reason for the callback."
+              },
+              "customer_name": {
+                "type": "string",
+                "description": "Caller name."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Caller callback number."
+              },
+              "summary": {
+                "type": "string",
+                "description": "Short summary of the request."
+              }
+            },
+            "required": [
+              "reason",
+              "customer_name",
+              "phone",
+              "summary"
+            ]
+          },
+          "response_variables": {
+            "customer_name": "$.customer_name",
+            "customer_phone": "$.phone",
+            "handoff_summary": "$.summary"
+          }
+        },
+        {
+          "type": "transfer_call",
+          "name": "transfer_to_staff",
+          "description": "Use this when the caller needs a staff member, including complaints, urgent allergy issues, catering, large orders, or explicit human requests.",
+          "speak_during_execution": true,
+          "execution_message_description": "One moment please, I'm going to connect you with a staff member.",
+          "execution_message_type": "static_text",
+          "transfer_destination": {
+            "type": "predefined",
+            "number": "+17329062223"
+          },
+          "transfer_option": {
+            "type": "warm_transfer",
+            "agent_detection_timeout_ms": 12000,
+            "enable_bridge_audio_cue": true,
+            "on_hold_music": "ringtone",
+            "opt_out_human_detection": false,
+            "transfer_ring_duration_ms": 20000,
+            "private_handoff_option": {
+              "type": "prompt",
+              "prompt": "Briefly tell the staff member who is calling, the callback number, and the reason for the handoff or order summary if available."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "callback_backup",
+      "type": "conversation",
+      "name": "Callback Backup",
+      "instruction": {
+        "type": "prompt",
+        "text": "Collect the minimum information for a staff callback. Ask for the caller's name, phone number, and a short summary of what they need. Save the callback request. Tell the caller staff will return the call as soon as possible."
+      },
+      "edges": [
+        {
+          "id": "callback_to_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The callback request has been saved and confirmed to the caller."
+          },
+          "destination_node_id": "end_call"
+        }
+      ],
+      "tools": [
+        {
+          "type": "custom",
+          "name": "save_callback_request",
+          "url": "https://example.com/save-callback-request",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Save a callback request for staff when transfer fails or the caller prefers a callback.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "description": "Short reason for the callback."
+              },
+              "customer_name": {
+                "type": "string",
+                "description": "Caller name."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Caller callback number."
+              },
+              "summary": {
+                "type": "string",
+                "description": "Short summary of the request."
+              }
+            },
+            "required": [
+              "reason",
+              "customer_name",
+              "phone",
+              "summary"
+            ]
+          },
+          "response_variables": {
+            "customer_name": "$.customer_name",
+            "customer_phone": "$.phone",
+            "handoff_summary": "$.summary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering_large_order",
+      "type": "conversation",
+      "name": "Catering / Large Order",
+      "instruction": {
+        "type": "prompt",
+        "text": "Handle catering and large-order calls. You may say MEEMAH caters for all occasions. Collect the event date, estimated headcount, contact name, callback number, and a short summary of what is needed. Do not invent catering minimums, pricing, or policies that are not confirmed. After you have the basics, try to connect to staff. If transfer fails, save a callback request."
+      },
+      "edges": [
+        {
+          "id": "catering_to_callback",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The transfer could not be completed or the caller prefers a callback instead."
+          },
+          "destination_node_id": "callback_backup"
+        },
+        {
+          "id": "catering_to_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The caller's catering or large-order request has been handed off or saved and the conversation is complete."
+          },
+          "destination_node_id": "end_call"
+        }
+      ],
+      "knowledge_base_ids": [
+        "kb_placeholder_meemah"
+      ],
+      "tools": [
+        {
+          "type": "custom",
+          "name": "save_callback_request",
+          "url": "https://example.com/save-callback-request",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Save a callback request for staff when transfer fails or the caller prefers a callback.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "description": "Short reason for the callback."
+              },
+              "customer_name": {
+                "type": "string",
+                "description": "Caller name."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Caller callback number."
+              },
+              "summary": {
+                "type": "string",
+                "description": "Short summary of the request."
+              }
+            },
+            "required": [
+              "reason",
+              "customer_name",
+              "phone",
+              "summary"
+            ]
+          },
+          "response_variables": {
+            "customer_name": "$.customer_name",
+            "customer_phone": "$.phone",
+            "handoff_summary": "$.summary"
+          }
+        },
+        {
+          "type": "transfer_call",
+          "name": "transfer_to_staff",
+          "description": "Use this when the caller needs a staff member, including complaints, urgent allergy issues, catering, large orders, or explicit human requests.",
+          "speak_during_execution": true,
+          "execution_message_description": "One moment please, I'm going to connect you with a staff member.",
+          "execution_message_type": "static_text",
+          "transfer_destination": {
+            "type": "predefined",
+            "number": "+17329062223"
+          },
+          "transfer_option": {
+            "type": "warm_transfer",
+            "agent_detection_timeout_ms": 12000,
+            "enable_bridge_audio_cue": true,
+            "on_hold_music": "ringtone",
+            "opt_out_human_detection": false,
+            "transfer_ring_duration_ms": 20000,
+            "private_handoff_option": {
+              "type": "prompt",
+              "prompt": "Briefly tell the staff member who is calling, the callback number, and the reason for the handoff or order summary if available."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "need_human",
+      "type": "conversation",
+      "name": "Need Human / Complaint",
+      "instruction": {
+        "type": "prompt",
+        "text": "Handle staff handoff situations such as complaints, urgent allergy issues, explicit requests to speak with a person, or questions about policies that are not confirmed in the KB. Keep the tone calm, short, and helpful. Transfer to staff when possible. If transfer fails, collect a callback."
+      },
+      "edges": [
+        {
+          "id": "need_human_to_callback",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The transfer could not be completed or the caller prefers a callback instead."
+          },
+          "destination_node_id": "callback_backup"
+        },
+        {
+          "id": "need_human_to_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The request has been handed off or saved and the conversation is complete."
+          },
+          "destination_node_id": "end_call"
+        }
+      ],
+      "global_node_setting": {
+        "condition": "The caller has a complaint, is upset, asks to speak with staff, raises an urgent allergy or safety issue, asks about delivery, payment, reservations, minimum order, pickup wait time, parking, substitutions, or any policy not confirmed in the KB.",
+        "cool_down": 2,
+        "go_back_conditions": [
+          {
+            "id": "need_human_go_back",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller no longer wants staff and wants to continue normal self-service."
+            },
+            "destination_node_id": "welcome"
+          }
+        ]
+      },
+      "knowledge_base_ids": [
+        "kb_placeholder_meemah"
+      ],
+      "tools": [
+        {
+          "type": "transfer_call",
+          "name": "transfer_to_staff",
+          "description": "Use this when the caller needs a staff member, including complaints, urgent allergy issues, catering, large orders, or explicit human requests.",
+          "speak_during_execution": true,
+          "execution_message_description": "One moment please, I'm going to connect you with a staff member.",
+          "execution_message_type": "static_text",
+          "transfer_destination": {
+            "type": "predefined",
+            "number": "+17329062223"
+          },
+          "transfer_option": {
+            "type": "warm_transfer",
+            "agent_detection_timeout_ms": 12000,
+            "enable_bridge_audio_cue": true,
+            "on_hold_music": "ringtone",
+            "opt_out_human_detection": false,
+            "transfer_ring_duration_ms": 20000,
+            "private_handoff_option": {
+              "type": "prompt",
+              "prompt": "Briefly tell the staff member who is calling, the callback number, and the reason for the handoff or order summary if available."
+            }
+          }
+        },
+        {
+          "type": "custom",
+          "name": "save_callback_request",
+          "url": "https://example.com/save-callback-request",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Save a callback request for staff when transfer fails or the caller prefers a callback.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "description": "Short reason for the callback."
+              },
+              "customer_name": {
+                "type": "string",
+                "description": "Caller name."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Caller callback number."
+              },
+              "summary": {
+                "type": "string",
+                "description": "Short summary of the request."
+              }
+            },
+            "required": [
+              "reason",
+              "customer_name",
+              "phone",
+              "summary"
+            ]
+          },
+          "response_variables": {
+            "customer_name": "$.customer_name",
+            "customer_phone": "$.phone",
+            "handoff_summary": "$.summary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non_customer_call",
+      "type": "conversation",
+      "name": "Non-Customer Call",
+      "instruction": {
+        "type": "prompt",
+        "text": "Handle vendor, recruiting, sales, press, and partnership calls. Collect the company name, caller name, callback number, and reason for the call. Offer staff transfer if appropriate, otherwise save a callback request. Do not treat this as a food order."
+      },
+      "edges": [
+        {
+          "id": "non_customer_to_callback",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The transfer could not be completed or callback is the better path."
+          },
+          "destination_node_id": "callback_backup"
+        },
+        {
+          "id": "non_customer_to_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "The business call details have been captured and the conversation is complete."
+          },
+          "destination_node_id": "end_call"
+        }
+      ],
+      "global_node_setting": {
+        "condition": "The caller is a recruiter, vendor, sales caller, service provider, business partner, press contact, or another non-customer business caller.",
+        "cool_down": 2,
+        "go_back_conditions": [
+          {
+            "id": "non_customer_go_back",
+            "transition_condition": {
+              "type": "prompt",
+              "prompt": "The caller is actually a customer and wants regular restaurant help instead."
+            },
+            "destination_node_id": "welcome"
+          }
+        ]
+      },
+      "tools": [
+        {
+          "type": "transfer_call",
+          "name": "transfer_to_staff",
+          "description": "Use this when the caller needs a staff member, including complaints, urgent allergy issues, catering, large orders, or explicit human requests.",
+          "speak_during_execution": true,
+          "execution_message_description": "One moment please, I'm going to connect you with a staff member.",
+          "execution_message_type": "static_text",
+          "transfer_destination": {
+            "type": "predefined",
+            "number": "+17329062223"
+          },
+          "transfer_option": {
+            "type": "warm_transfer",
+            "agent_detection_timeout_ms": 12000,
+            "enable_bridge_audio_cue": true,
+            "on_hold_music": "ringtone",
+            "opt_out_human_detection": false,
+            "transfer_ring_duration_ms": 20000,
+            "private_handoff_option": {
+              "type": "prompt",
+              "prompt": "Briefly tell the staff member who is calling, the callback number, and the reason for the handoff or order summary if available."
+            }
+          }
+        },
+        {
+          "type": "custom",
+          "name": "save_callback_request",
+          "url": "https://example.com/save-callback-request",
+          "method": "POST",
+          "args_at_root": true,
+          "description": "Save a callback request for staff when transfer fails or the caller prefers a callback.",
+          "speak_during_execution": false,
+          "speak_after_execution": true,
+          "timeout_ms": 5000,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "description": "Short reason for the callback."
+              },
+              "customer_name": {
+                "type": "string",
+                "description": "Caller name."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Caller callback number."
+              },
+              "summary": {
+                "type": "string",
+                "description": "Short summary of the request."
+              }
+            },
+            "required": [
+              "reason",
+              "customer_name",
+              "phone",
+              "summary"
+            ]
+          },
+          "response_variables": {
+            "customer_name": "$.customer_name",
+            "customer_phone": "$.phone",
+            "handoff_summary": "$.summary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end_call",
+      "type": "end",
+      "name": "End Call",
+      "instruction": {
+        "type": "static_text",
+        "text": "Thanks for calling MEEMAH. Goodbye."
+      },
+      "speak_during_execution": true
+    }
+  ]
+}

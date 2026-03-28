@@ -1,0 +1,21 @@
+{
+  "call_id": "call_test_local_20260328",
+  "event_type": "call_started",
+  "agent_id": "agent_test",
+  "call_status": "",
+  "from_number": "+17329062223",
+  "to_number": "+17325480323",
+  "direction": "inbound",
+  "start_timestamp": "2026-03-28T04:05:00Z",
+  "end_timestamp": null,
+  "duration_ms": null,
+  "disconnection_reason": "",
+  "recording_url": "",
+  "recording_multi_channel_url": "",
+  "transcript_chars": 10,
+  "transcript_object_count": 0,
+  "transcript_with_tool_calls_count": 0,
+  "call_analysis_summary": "",
+  "call_analysis_status": "",
+  "fetch_error": ""
+}
